@@ -636,6 +636,9 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
     const english = {};
     for (const locale of ['en-US', 'ru-RU']) {
       const view = await browser.newPage({locale, viewport:{width:390,height:844}, deviceScaleFactor:2});
+      // Keep Playwright's chooser interception active between the two keyboard actions.
+      let openedChoosers = 0;
+      view.on('filechooser', () => { openedChoosers++; });
       try {
         await view.goto(base + '/#admin');
         await view.getByRole('combobox', {name:'Channel',exact:true}).selectOption({label:'Random'});
@@ -674,7 +677,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
           await control.focus();
           await expect(control).toBeFocused();
           const event = view.waitForEvent('filechooser');
-          await view.keyboard.press('Enter');
+          await control.press('Enter');
           const chooser = await event;
           assert.equal(chooser.isMultiple(), false);
           await chooser.setFiles({name,mimeType,buffer});
@@ -696,6 +699,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
         await fileInput.setInputFiles({name:'replacement.png',mimeType:'image/png',buffer:png});
         await expect(replace).toBeVisible();
         await keyboardFile(replace, longName, 'image/png', png);
+        assert.equal(openedChoosers, 2);
         await expect(group.getByText(longName, {exact:true})).toBeVisible();
         await expect(group.getByRole('alert')).toHaveCount(0);
         assert.deepEqual(await preview.evaluate(element => {
