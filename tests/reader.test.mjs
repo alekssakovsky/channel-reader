@@ -367,6 +367,41 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
   assert.deepEqual(errors, []);
   await page.close();
 
+  await t.test('an unopened channel keeps its preview offline until the preview itself expires', async () => {
+    const view = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const [channel] = await db`insert into channels (name) values ('Dispatch') returning id`;
+    try {
+      await db`
+        insert into messages (channel_id, type, content, created_at, expires_at) values
+          (${channel.id}, 'text', 'Morning handover', now() - interval '2 hours', now() + interval '1 day'),
+          (${channel.id}, 'text', 'Earlier update', now() - interval '1 hour', now() + interval '8 seconds'),
+          (${channel.id}, 'text', 'Latest update', now(), now() + interval '15 seconds')
+      `;
+      await view.goto(base);
+      const row = view.getByRole('navigation', { name: 'Channels', exact: true })
+        .getByRole('button', { name: /Dispatch/ });
+      const preview = row.locator('small');
+      const badge = row.locator('.badge');
+      await expect(preview).toHaveText('Latest update');
+      await expect(badge).toHaveText('3');
+
+      await view.context().setOffline(true);
+      // The first expiry invalidates the aggregate unread count, but the latest message is still active.
+      await expect(badge).toHaveCount(0, { timeout: 12000 });
+      await expect(preview).toHaveText('Latest update', { timeout: 1000 });
+      await shot('mobile-channel-preview-offline', view);
+      await expect(preview).toHaveText('Awaiting update', { timeout: 12000 });
+
+      await view.context().setOffline(false);
+      await expect(preview).toHaveText('Morning handover', { timeout: 7000 });
+      await expect(badge).toHaveText('1');
+    } finally {
+      await view.close();
+      await db`delete from messages where channel_id = ${channel.id}`;
+      await db`delete from channels where id = ${channel.id}`;
+    }
+  });
+
   await t.test('receipt API is idempotent and only marks submitted, active channel messages for its user', async () => {
     const own = await insert(1, 'API receipt');
     const unseen = await insert(1, 'Not in request');
