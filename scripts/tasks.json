@@ -8,5 +8,15 @@
     "labels": [
       "feature"
     ]
+  },
+  {
+    "id": "CR-2",
+    "title": "Сохранить превью канала при потере сети до истечения срока сообщения",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "bug"
+    ]
   }
 ]

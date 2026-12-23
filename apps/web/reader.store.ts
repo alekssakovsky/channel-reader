@@ -36,12 +36,15 @@ export class ReaderStore {
   });
 
   readonly rows: Signal<ChannelRow[]> = computed((): ChannelRow[] => (this.channels() ?? []).map((channel: Channel): ChannelRow => {
-    const expired = channel.nextExpiry && Date.parse(channel.nextExpiry) <= this.clock();
-    if (!expired) return channel;
+    const now = this.clock();
+    if (!channel.nextExpiry || Date.parse(channel.nextExpiry) > now) return channel;
     const items = channel.id === this.selected() ? this.visible() : null;
-    const latest = items?.at(-1);
-    return { ...channel, unread: items ? items.filter((m: Message): boolean => m.unread).length : null,
-      latest: latest ?? null };
+    if (items) {
+      return { ...channel, latest: items.at(-1) ?? null, unread: items.filter((m: Message): boolean => m.unread).length };
+    }
+    // The unread total may have changed even while the cached preview is still active.
+    const latest = channel.latest;
+    return { ...channel, latest: latest && Date.parse(latest.expiresAt) > now ? latest : null, unread: null };
   }));
 
   constructor() {
@@ -63,8 +66,11 @@ export class ReaderStore {
     });
     effect((onCleanup: EffectCleanupRegisterFn): void => {
       const now = this.clock();
-      const expiries = [...(this.feed()?.items.map((m: Message): string => m.expiresAt) ?? []),
-        ...(this.channels() ?? []).flatMap((c: Channel): string[] => c.nextExpiry ? [c.nextExpiry] : [])];
+      const expiries = this.feed()?.items.map((m: Message): string => m.expiresAt) ?? [];
+      for (const channel of this.channels() ?? []) {
+        if (channel.nextExpiry) expiries.push(channel.nextExpiry);
+        if (channel.latest) expiries.push(channel.latest.expiresAt);
+      }
       let next = Infinity;
       for (const expiry of expiries) {
         const at = Date.parse(expiry);
