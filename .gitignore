@@ -1,0 +1,29 @@
+# Dependencies, builds and caches
+node_modules/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# Browser test output
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Local development tools and acceptance records
+/agents/
+/AGENTS.md
+/CONTRIBUTING.md
+/docs/tasks/

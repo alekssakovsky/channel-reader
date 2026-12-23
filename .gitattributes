@@ -1,0 +1,4 @@
+* text=auto
+seed.sql -text
+*.png binary
+.githooks/* text eol=lf
