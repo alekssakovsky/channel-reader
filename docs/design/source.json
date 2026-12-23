@@ -1,0 +1,1338 @@
+[
+  {
+    "id": "desktop-content",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "selected channel with active content",
+    "width": 1280,
+    "requirement": "BR-READER",
+    "reason": "The brief defines a new channel reader and supplies no visual mockup.",
+    "count": 18,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "channels",
+          "feed",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "channels",
+        "name": "channels",
+        "type": "region",
+        "children": [
+          "channels-heading",
+          "channel-name",
+          "selected-channel",
+          "latest-preview",
+          "unread-count"
+        ]
+      },
+      {
+        "id": "channels-heading",
+        "type": "element",
+        "name": "channels heading",
+        "children": []
+      },
+      {
+        "id": "channel-name",
+        "type": "element",
+        "name": "channel name",
+        "children": []
+      },
+      {
+        "id": "selected-channel",
+        "type": "element",
+        "name": "selected channel",
+        "children": []
+      },
+      {
+        "id": "latest-preview",
+        "type": "element",
+        "name": "latest preview",
+        "children": []
+      },
+      {
+        "id": "unread-count",
+        "type": "element",
+        "name": "unread count",
+        "children": []
+      },
+      {
+        "id": "feed",
+        "name": "feed",
+        "type": "region",
+        "children": [
+          "channel-heading",
+          "message-text",
+          "message-image"
+        ]
+      },
+      {
+        "id": "channel-heading",
+        "type": "element",
+        "name": "channel heading",
+        "children": []
+      },
+      {
+        "id": "message-text",
+        "type": "element",
+        "name": "message text",
+        "children": []
+      },
+      {
+        "id": "message-image",
+        "type": "element",
+        "name": "message image",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "desktop-loading",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "initial request pending",
+    "width": 1280,
+    "requirement": "BR-READER",
+    "reason": "The brief defines a new channel reader and supplies no visual mockup.",
+    "count": 10,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "loading",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "loading",
+        "name": "loading",
+        "type": "region",
+        "children": [
+          "loading-feedback"
+        ]
+      },
+      {
+        "id": "loading-feedback",
+        "type": "element",
+        "name": "loading feedback",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "desktop-empty",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "channel with no active messages",
+    "width": 1280,
+    "requirement": "BR-READER",
+    "reason": "The brief defines a new channel reader and supplies no visual mockup.",
+    "count": 17,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "channels",
+          "feed",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "channels",
+        "name": "channels",
+        "type": "region",
+        "children": [
+          "channels-heading",
+          "channel-name",
+          "selected-channel",
+          "latest-preview",
+          "unread-count"
+        ]
+      },
+      {
+        "id": "channels-heading",
+        "type": "element",
+        "name": "channels heading",
+        "children": []
+      },
+      {
+        "id": "channel-name",
+        "type": "element",
+        "name": "channel name",
+        "children": []
+      },
+      {
+        "id": "selected-channel",
+        "type": "element",
+        "name": "selected channel",
+        "children": []
+      },
+      {
+        "id": "latest-preview",
+        "type": "element",
+        "name": "latest preview",
+        "children": []
+      },
+      {
+        "id": "unread-count",
+        "type": "element",
+        "name": "unread count",
+        "children": []
+      },
+      {
+        "id": "feed",
+        "name": "feed",
+        "type": "region",
+        "children": [
+          "channel-heading",
+          "empty-feedback"
+        ]
+      },
+      {
+        "id": "channel-heading",
+        "type": "element",
+        "name": "channel heading",
+        "children": []
+      },
+      {
+        "id": "empty-feedback",
+        "type": "element",
+        "name": "empty feedback",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "desktop-error",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "service unavailable",
+    "width": 1280,
+    "requirement": "BR-READER",
+    "reason": "The brief defines a new channel reader and supplies no visual mockup.",
+    "count": 10,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "error",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "error",
+        "name": "error",
+        "type": "region",
+        "children": [
+          "error-feedback"
+        ]
+      },
+      {
+        "id": "error-feedback",
+        "type": "element",
+        "name": "error feedback",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "mobile-content",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "select a channel and read its messages",
+    "width": 390,
+    "requirement": "BR-READER",
+    "reason": "The brief defines a new channel reader and supplies no visual mockup.",
+    "count": 18,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "channels",
+          "feed",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "channels",
+        "name": "channels",
+        "type": "region",
+        "children": [
+          "channels-heading",
+          "channel-name",
+          "selected-channel",
+          "latest-preview",
+          "unread-count"
+        ]
+      },
+      {
+        "id": "channels-heading",
+        "type": "element",
+        "name": "channels heading",
+        "children": []
+      },
+      {
+        "id": "channel-name",
+        "type": "element",
+        "name": "channel name",
+        "children": []
+      },
+      {
+        "id": "selected-channel",
+        "type": "element",
+        "name": "selected channel",
+        "children": []
+      },
+      {
+        "id": "latest-preview",
+        "type": "element",
+        "name": "latest preview",
+        "children": []
+      },
+      {
+        "id": "unread-count",
+        "type": "element",
+        "name": "unread count",
+        "children": []
+      },
+      {
+        "id": "feed",
+        "name": "feed",
+        "type": "region",
+        "children": [
+          "channel-heading",
+          "message-text",
+          "message-image"
+        ]
+      },
+      {
+        "id": "channel-heading",
+        "type": "element",
+        "name": "channel heading",
+        "children": []
+      },
+      {
+        "id": "message-text",
+        "type": "element",
+        "name": "message text",
+        "children": []
+      },
+      {
+        "id": "message-image",
+        "type": "element",
+        "name": "message image",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "desktop-compose",
+    "reference": "requirements",
+    "frame": "admin",
+    "route": "/#admin",
+    "state": "compose a new channel message",
+    "width": 1280,
+    "requirement": "BR-COMPOSE",
+    "reason": "User requested a dedicated administration screen using the existing Twig layout and UI kit.",
+    "count": 14,
+    "nodes": [
+      {
+        "id": "admin",
+        "type": "frame",
+        "name": "admin",
+        "children": [
+          "twig-shell",
+          "editor"
+        ]
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "editor",
+        "type": "region",
+        "name": "editor",
+        "children": [
+          "channel-input",
+          "message-type",
+          "content-input",
+          "expiry-input",
+          "submit-action"
+        ]
+      },
+      {
+        "id": "channel-input",
+        "type": "element",
+        "name": "channel input",
+        "children": []
+      },
+      {
+        "id": "message-type",
+        "type": "element",
+        "name": "message type",
+        "children": []
+      },
+      {
+        "id": "content-input",
+        "type": "element",
+        "name": "content input",
+        "children": []
+      },
+      {
+        "id": "expiry-input",
+        "type": "element",
+        "name": "expiry input",
+        "children": []
+      },
+      {
+        "id": "submit-action",
+        "type": "element",
+        "name": "submit action",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "mobile-compose",
+    "reference": "requirements",
+    "frame": "admin",
+    "route": "/#admin",
+    "state": "compose a new channel message",
+    "width": 390,
+    "requirement": "BR-COMPOSE",
+    "reason": "User requested a dedicated administration screen using the existing Twig layout and UI kit.",
+    "count": 14,
+    "nodes": [
+      {
+        "id": "admin",
+        "type": "frame",
+        "name": "admin",
+        "children": [
+          "twig-shell",
+          "editor"
+        ]
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "editor",
+        "type": "region",
+        "name": "editor",
+        "children": [
+          "channel-input",
+          "message-type",
+          "content-input",
+          "expiry-input",
+          "submit-action"
+        ]
+      },
+      {
+        "id": "channel-input",
+        "type": "element",
+        "name": "channel input",
+        "children": []
+      },
+      {
+        "id": "message-type",
+        "type": "element",
+        "name": "message type",
+        "children": []
+      },
+      {
+        "id": "content-input",
+        "type": "element",
+        "name": "content input",
+        "children": []
+      },
+      {
+        "id": "expiry-input",
+        "type": "element",
+        "name": "expiry input",
+        "children": []
+      },
+      {
+        "id": "submit-action",
+        "type": "element",
+        "name": "submit action",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "desktop-reader-appearance",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "selected Design channel with green accent and dark theme",
+    "width": 1280,
+    "reason": "The requested appearance controls share the header on both destinations.",
+    "count": 18,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "channels",
+          "feed",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "channels",
+        "name": "channels",
+        "type": "region",
+        "children": [
+          "channels-heading",
+          "channel-name",
+          "selected-channel",
+          "latest-preview",
+          "unread-count"
+        ]
+      },
+      {
+        "id": "channels-heading",
+        "type": "element",
+        "name": "channels heading",
+        "children": []
+      },
+      {
+        "id": "channel-name",
+        "type": "element",
+        "name": "channel name",
+        "children": []
+      },
+      {
+        "id": "selected-channel",
+        "type": "element",
+        "name": "selected channel",
+        "children": []
+      },
+      {
+        "id": "latest-preview",
+        "type": "element",
+        "name": "latest preview",
+        "children": []
+      },
+      {
+        "id": "unread-count",
+        "type": "element",
+        "name": "unread count",
+        "children": []
+      },
+      {
+        "id": "feed",
+        "name": "feed",
+        "type": "region",
+        "children": [
+          "channel-heading",
+          "message-text",
+          "message-image"
+        ]
+      },
+      {
+        "id": "channel-heading",
+        "type": "element",
+        "name": "channel heading",
+        "children": []
+      },
+      {
+        "id": "message-text",
+        "type": "element",
+        "name": "message text",
+        "children": []
+      },
+      {
+        "id": "message-image",
+        "type": "element",
+        "name": "message image",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ],
+    "decision": "2026-12-23 User requested independent color and theme controls in the shared header."
+  },
+  {
+    "id": "desktop-compose-appearance",
+    "reference": "requirements",
+    "frame": "admin",
+    "route": "/#admin",
+    "state": "text composer with purple accent and light theme",
+    "width": 1280,
+    "reason": "The requested appearance controls share the header on both destinations.",
+    "count": 14,
+    "nodes": [
+      {
+        "id": "admin",
+        "type": "frame",
+        "name": "admin",
+        "children": [
+          "twig-shell",
+          "editor"
+        ]
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "editor",
+        "type": "region",
+        "name": "editor",
+        "children": [
+          "channel-input",
+          "message-type",
+          "content-input",
+          "expiry-input",
+          "submit-action"
+        ]
+      },
+      {
+        "id": "channel-input",
+        "type": "element",
+        "name": "channel input",
+        "children": []
+      },
+      {
+        "id": "message-type",
+        "type": "element",
+        "name": "message type",
+        "children": []
+      },
+      {
+        "id": "content-input",
+        "type": "element",
+        "name": "content input",
+        "children": []
+      },
+      {
+        "id": "expiry-input",
+        "type": "element",
+        "name": "expiry input",
+        "children": []
+      },
+      {
+        "id": "submit-action",
+        "type": "element",
+        "name": "submit action",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ],
+    "decision": "2026-12-23 User requested independent color and theme controls in the shared header."
+  },
+  {
+    "id": "mobile-reader-appearance",
+    "reference": "requirements",
+    "frame": "reader",
+    "route": "/#reader",
+    "state": "selected Design channel with purple accent and dark theme",
+    "width": 390,
+    "reason": "The requested appearance controls share the header on both destinations.",
+    "count": 18,
+    "nodes": [
+      {
+        "id": "reader",
+        "name": "Channel reader",
+        "type": "frame",
+        "children": [
+          "channels",
+          "feed",
+          "twig-shell"
+        ]
+      },
+      {
+        "id": "channels",
+        "name": "channels",
+        "type": "region",
+        "children": [
+          "channels-heading",
+          "channel-name",
+          "selected-channel",
+          "latest-preview",
+          "unread-count"
+        ]
+      },
+      {
+        "id": "channels-heading",
+        "type": "element",
+        "name": "channels heading",
+        "children": []
+      },
+      {
+        "id": "channel-name",
+        "type": "element",
+        "name": "channel name",
+        "children": []
+      },
+      {
+        "id": "selected-channel",
+        "type": "element",
+        "name": "selected channel",
+        "children": []
+      },
+      {
+        "id": "latest-preview",
+        "type": "element",
+        "name": "latest preview",
+        "children": []
+      },
+      {
+        "id": "unread-count",
+        "type": "element",
+        "name": "unread count",
+        "children": []
+      },
+      {
+        "id": "feed",
+        "name": "feed",
+        "type": "region",
+        "children": [
+          "channel-heading",
+          "message-text",
+          "message-image"
+        ]
+      },
+      {
+        "id": "channel-heading",
+        "type": "element",
+        "name": "channel heading",
+        "children": []
+      },
+      {
+        "id": "message-text",
+        "type": "element",
+        "name": "message text",
+        "children": []
+      },
+      {
+        "id": "message-image",
+        "type": "element",
+        "name": "message image",
+        "children": []
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ],
+    "decision": "2026-12-23 User requested independent color and theme controls in the shared header."
+  },
+  {
+    "id": "mobile-compose-appearance",
+    "reference": "requirements",
+    "frame": "admin",
+    "route": "/#admin",
+    "state": "image composer with green accent and system theme following dark OS",
+    "width": 390,
+    "reason": "The requested appearance controls share the header on both destinations.",
+    "count": 14,
+    "nodes": [
+      {
+        "id": "admin",
+        "type": "frame",
+        "name": "admin",
+        "children": [
+          "twig-shell",
+          "editor"
+        ]
+      },
+      {
+        "id": "twig-shell",
+        "type": "region",
+        "name": "twig shell",
+        "children": [
+          "page-title",
+          "primary-navigation",
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "primary-navigation",
+        "type": "region",
+        "name": "primary navigation",
+        "children": [
+          "reader-tab",
+          "compose-tab"
+        ]
+      },
+      {
+        "id": "page-title",
+        "type": "element",
+        "name": "page title",
+        "children": []
+      },
+      {
+        "id": "reader-tab",
+        "type": "element",
+        "name": "reader tab",
+        "children": []
+      },
+      {
+        "id": "compose-tab",
+        "type": "element",
+        "name": "compose tab",
+        "children": []
+      },
+      {
+        "id": "editor",
+        "type": "region",
+        "name": "editor",
+        "children": [
+          "channel-input",
+          "message-type",
+          "content-input",
+          "expiry-input",
+          "submit-action"
+        ]
+      },
+      {
+        "id": "channel-input",
+        "type": "element",
+        "name": "channel input",
+        "children": []
+      },
+      {
+        "id": "message-type",
+        "type": "element",
+        "name": "message type",
+        "children": []
+      },
+      {
+        "id": "content-input",
+        "type": "element",
+        "name": "content input",
+        "children": []
+      },
+      {
+        "id": "expiry-input",
+        "type": "element",
+        "name": "expiry input",
+        "children": []
+      },
+      {
+        "id": "submit-action",
+        "type": "element",
+        "name": "submit action",
+        "children": []
+      },
+      {
+        "id": "color-action",
+        "name": "Color cycle button in the header",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme cycle button in the header",
+        "type": "element",
+        "children": []
+      }
+    ],
+    "decision": "2026-12-23 User requested independent color and theme controls in the shared header."
+  }
+]

@@ -1,0 +1,18 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  padding: 12px 21px max(21px, env(safe-area-inset-bottom, 0px));
+}
+.bottom-nav__pill {
+  display: flex;
+  width: 100%;
+  min-height: 62px;
+  padding: 4px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 9999px;
+  background: var(--ui-bg-card);
+}

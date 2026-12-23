@@ -1,0 +1,13 @@
+// Shared by atoms and consumers without changing their resting geometry.
+@mixin surface-transition {
+  transition:
+    transform var(--ui-motion-fast, 160ms) var(--ui-motion-ease, ease),
+    box-shadow var(--ui-motion-fast, 160ms) var(--ui-motion-ease, ease),
+    border-color var(--ui-motion-fast, 160ms) var(--ui-motion-ease, ease);
+}
+
+@mixin surface-raised {
+  transform: translateY(calc(-1 * var(--ui-motion-lift, 2px)));
+  border-color: var(--ui-border-hover);
+  box-shadow: 0 4px 12px var(--ui-alpha-dark-100);
+}

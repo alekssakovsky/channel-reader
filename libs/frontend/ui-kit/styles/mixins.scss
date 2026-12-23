@@ -1,0 +1,33 @@
+@use 'sass:map';
+@use 'variables' as vars;
+
+@mixin set-theme($theme-config) {
+  @each $key, $value in $theme-config {
+    --ui-#{$key}: #{$value};
+  }
+}
+
+@mixin font-size($size) {
+  $size-config: map.get(vars.$font-sizes, $size);
+  @each $key, $value in $size-config {
+    @if $key == font-size {
+      font-size: $value;
+    } @else if $key == line-height {
+      line-height: $value;
+    }
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin button-reset {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--ui-font-body, #{vars.$font-family-base});
+}

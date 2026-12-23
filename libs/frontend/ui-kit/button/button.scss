@@ -1,0 +1,149 @@
+@use '../styles/variables' as vars;
+@use '../styles/mixins' as mixins;
+
+:host {
+  display: block;
+}
+
+.button {
+  @include mixins.flex-center;
+  @include mixins.button-reset;
+  gap: 8px;
+  height: var(--ui-button-height, #{vars.$button-height});
+  border-radius: var(--ui-button-radius, #{vars.$button-radius});
+  font-family: var(--ui-font-heading, #{vars.$font-family-heading});
+  @include mixins.font-size(button);
+  font-weight: 700;
+  transition: opacity vars.$transition-normal;
+
+  &:active {
+    opacity: 0.8;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  // --- Sizes ---------------------------------------------------------------
+
+  &--28 {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: vars.$radius-full;
+    font-family: var(--ui-font-body, #{vars.$font-family-base});
+    @include mixins.font-size(xs);
+    font-weight: 600;
+    gap: 4px;
+  }
+
+  &--36 {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: vars.$radius-full;
+    @include mixins.font-size(s);
+    font-weight: 600;
+    gap: 6px;
+  }
+
+  &--40 {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: vars.$radius-full;
+    @include mixins.font-size(s);
+    font-weight: 600;
+    gap: 6px;
+  }
+
+  &--56 {
+    height: 56px;
+  }
+  &--46 {
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 14px;
+  }
+
+  &--48 {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--ui-button-radius, #{vars.$radius-2xl});
+    @include mixins.font-size(m);
+  }
+
+  &--72 {
+    height: 72px;
+    padding: 0 32px;
+    border-radius: vars.$radius-full;
+    @include mixins.font-size(xl);
+  }
+
+  // --- Shape ---------------------------------------------------------------
+
+  &--rounded {
+    border-radius: var(--ui-button-soft-radius, #{vars.$radius-m});
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  // --- Variants ------------------------------------------------------------
+
+  &--primary {
+    background: var(--ui-accent);
+    color: var(--ui-text-on-brand);
+  }
+
+  &--secondary {
+    background: var(--ui-bg-card);
+    color: var(--ui-text-primary);
+  }
+
+  &--dark {
+    background: var(--ui-text-primary);
+    color: var(--ui-bg-primary);
+  }
+
+  &--danger {
+    background: transparent;
+    border: 1.5px solid var(--ui-brand-red);
+    color: var(--ui-brand-red);
+
+    &:active {
+      opacity: 0.7;
+    }
+  }
+
+  &--text {
+    background: transparent;
+    color: var(--ui-text-link);
+    height: auto;
+    padding: 8px 0;
+  }
+}
+
+.button__spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.button {
+  position: relative;
+}
+.button__spinner {
+  position: absolute;
+}
+.button__label--loading {
+  opacity: 0;
+}

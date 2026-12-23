@@ -1,0 +1,32 @@
+@use '../styles/motion';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+.card--interactive {
+  @include motion.surface-transition;
+}
+// The host remains still: the hit area does not move away from the pointer.
+@media (hover: hover) and (pointer: fine) {
+  :host(:hover) .card--interactive {
+    @include motion.surface-raised;
+  }
+}
+.card {
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--ui-border-default);
+  background: var(--ui-bg-primary);
+  color: var(--ui-text-primary);
+  overflow-wrap: anywhere;
+  &[data-tone='subtle'] {
+    background: var(--ui-bg-card);
+  }
+  &[data-tone='accent'] {
+    background: var(--ui-tint-accent);
+  }
+  &--flush {
+    padding: 0;
+  }
+}

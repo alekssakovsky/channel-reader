@@ -1,0 +1,65 @@
+:host {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 9999px;
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--ui-text-tertiary);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-motion-selection, 200ms) ease,
+    color var(--ui-motion-selection, 200ms) ease;
+  &--active {
+    color: var(--ui-text-on-brand);
+    background: var(--ui-accent);
+    font-weight: 600;
+  }
+  &--horizontal {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ui-text-primary);
+    &.nav-item--active {
+      color: var(--ui-nav-active-color, var(--ui-tab-active));
+      background: var(--ui-nav-active-background, transparent);
+      font-weight: 800;
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ui-focus-ring, var(--ui-accent));
+    outline-offset: 1px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

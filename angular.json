@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "projects": {
+    "reader": {
+      "projectType": "application",
+      "root": "apps/web",
+      "sourceRoot": "apps/web",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/web",
+            "index": "apps/web/index.html",
+            "browser": "apps/web/main.ts",
+            "tsConfig": "apps/web/tsconfig.json",
+            "styles": [
+              "node_modules/@fontsource-variable/nunito-sans/index.css",
+              "node_modules/overlayscrollbars/styles/overlayscrollbars.css",
+              "libs/frontend/ui-kit/styles/base.scss",
+              "apps/web/styles.css"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

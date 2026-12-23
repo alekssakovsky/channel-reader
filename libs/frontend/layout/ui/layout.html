@@ -1,0 +1,70 @@
+<div
+  class="layout"
+  [class.layout--without-navigation]="!items().length"
+  [class.layout--viewport-page]="viewportPage()"
+>
+  <a
+    class="layout__skip"
+    [href]="'#' + contentId"
+    (click)="skipToContent($event)"
+    >Skip to content</a
+  >
+  @if (!viewportPage() && items().length) {
+  <aside class="layout__rail">
+    <div class="layout__brand">{{ brand() }}</div>
+    <nav class="layout__navigation" [attr.aria-label]="navigationLabel()">
+      @for (item of items(); track item.id) {
+      <ui-nav-item
+        [label]="item.label"
+        [icon]="item.icon"
+        [orientation]="UiNavOrientation.Horizontal"
+        [active]="activeItem() === item.id"
+        [disabled]="item.disabled ?? false"
+        (activated)="selectItem(item.id)"
+      />
+      }
+    </nav>
+  </aside>
+  }
+  @if (!viewportPage()) {
+  <div class="layout__top">
+    <header class="layout__header">
+      <div class="layout__heading">
+        <h1>{{ title() }}</h1>
+        @if (subtitle()) {
+        <p>{{ subtitle() }}</p>
+        }
+      </div>
+      <div class="layout__actions">
+        @if (actions(); as slot) {
+        <ng-container [ngTemplateOutlet]="slot.template" />
+        }
+      </div>
+    </header>
+  </div>
+  }
+  <div class="layout__body">
+    <main
+      #contentArea="uiScrollArea"
+      uiScrollArea
+      class="layout__main"
+      [id]="contentId"
+    >
+      <div
+        class="layout__content"
+        [class.layout__content--full]="contentWidth() === UiLayoutWidth.Full"
+      >
+        <ng-content />
+      </div>
+    </main>
+  </div>
+  @if (!viewportPage() && items().length) {
+  <ui-bottom-nav
+    class="layout__mobile-nav"
+    [items]="items()"
+    [active]="activeItem()"
+    [ariaLabel]="navigationLabel()"
+    (itemSelected)="selectItem($event)"
+  />
+  }
+</div>

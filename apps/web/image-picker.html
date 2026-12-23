@@ -1,0 +1,41 @@
+<div
+  class="field"
+  role="group"
+  aria-labelledby="image-label"
+  aria-describedby="image-hint"
+>
+  <span id="image-label">Image</span>
+  <input
+    hidden
+    #file
+    type="file"
+    name="image"
+    aria-label="Image file"
+    accept="image/png,image/jpeg,image/webp,image/gif"
+    (change)="choose(file)"
+  />
+  <div class="attachment" [class.has-image]="selected()">
+    @if (selected(); as image) {
+      <img [src]="image.data" alt="Selected image preview" />
+      <span class="filename" [title]="image.name">{{ image.name }}</span>
+    }
+    <ui-button
+      [size]="UiButtonSize.Medium"
+      [variant]="UiButtonVariant.Secondary"
+      [fullWidth]="false"
+      (click)="file.click()"
+    >
+      <span class="pick-label">
+        <ui-icon [name]="UiIconName.Image" [size]="18" />
+        {{ selected() ? "Replace image" : "Choose image" }}
+      </span>
+    </ui-button>
+  </div>
+  <small id="image-hint">PNG, JPEG, WebP or GIF, up to 2 MiB.</small>
+  @if (preparing()) {
+    <small role="status">Opening image…</small>
+  }
+  @if (error()) {
+    <small role="alert">{{ error() }}</small>
+  }
+</div>

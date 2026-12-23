@@ -1,0 +1,362 @@
+// =============================================================================
+// SpeakBeak Design Tokens
+// Source: SpeakBeak design tokens, palette preserved
+// Olive-yellow palette — warm, organic feel for a parrot training app
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Light Theme
+// ---------------------------------------------------------------------------
+$light: (
+  // Borders
+  border-default: #d4d4d8,
+  border-hover: #a1a1aa,
+  border-focused: #e8d44d,
+  border-error: #e74c3c,
+
+  // Backgrounds
+  bg-primary: #ffffff,
+  bg-card: #f5f4f0,
+  bg-card-dark: #edecd6,
+  bg-training: #2e2e10,
+
+  // Brand
+  brand-yellow: #e8d44d,
+  brand-blue: #5dade2,
+  brand-green: #8fbc3a,
+  brand-orange: #f39c12,
+  brand-red: #e74c3c,
+  brand-purple: #9b59b6,
+
+  // Text
+  text-primary: #2e2e10,
+  text-secondary: #71717a,
+  text-action: #246895,
+  alert-text: #ad302a,
+  text-tertiary: #a1a1aa,
+  text-on-accent: #ffffff,
+  text-on-brand: #2e2e10,
+  text-link: #5dade2,
+
+  // Tabs
+  tab-active: #2e2e10,
+  tab-active-text: #ffffff,
+  tab-inactive: #a1a1aa,
+
+  // Semantic
+  bg-success: #8fbc3a,
+  bg-success-light: #f0f7e6,
+  result-surface: #f0f7e6,
+  result-ink: #3c600d,
+  bg-danger: #e74c3c,
+  bg-danger-light: #fdeceb,
+  bg-warning: #f39c12,
+  bg-warning-light: #fef5e7,
+  warning-ink: #724508,
+  warning-icon: #985509,
+  warning-emphasis: #a64e07,
+  warning-outline: #ecc990,
+  avatar-surface: #edecd6,
+  bg-info: #5dade2,
+  bg-info-light: #ebf5fb,
+
+  // Tints (backgrounds — exact values from Pencil design)
+  tint-yellow: #e8d44d20,
+  tint-red: #e74c3c40,
+  tint-green: #8fbc3a20,
+  tint-blue: #5dade220,
+  tint-orange: #f39c1220,
+  tint-gray: #a1a1aa40,
+  tint-ghost-light: #ffffff20,
+  // Text on dark surfaces (training, overlays)
+  text-on-dark: #ffffff,
+
+  // Alpha overlays
+  alpha-dark-100: rgba(46, 46, 16, 0.06),
+  alpha-dark-200: rgba(46, 46, 16, 0.1),
+  alpha-dark-400: rgba(46, 46, 16, 0.4),
+  alpha-dark-600: rgba(46, 46, 16, 0.6),
+  alpha-dark-800: rgba(46, 46, 16, 0.8),
+);
+
+// ---------------------------------------------------------------------------
+// Dark Theme
+// ---------------------------------------------------------------------------
+$dark: (
+  // Borders
+  border-default: #4e4e28,
+  border-hover: #6b6b50,
+  border-focused: #e8d44d,
+  border-error: #e74c3c,
+
+  // Backgrounds
+  bg-primary: #1a1a0a,
+  bg-card: #2e2e10,
+  bg-card-dark: #3a3a1e,
+  bg-training: #2e2e10,
+
+  // Brand (same across themes)
+  brand-yellow: #e8d44d,
+  brand-blue: #5dade2,
+  brand-green: #8fbc3a,
+  brand-orange: #f39c12,
+  brand-red: #e74c3c,
+  brand-purple: #9b59b6,
+
+  // Text
+  text-primary: #eeecda,
+  text-secondary: #9a987a,
+  text-action: #5dade2,
+  alert-text: #ff9088,
+  text-tertiary: #6b6b50,
+  text-on-accent: #ffffff,
+  text-on-brand: #2e2e10,
+  text-link: #5dade2,
+
+  // Tabs
+  tab-active: #e8d44d,
+  tab-active-text: #2e2e10,
+  tab-inactive: #6b6b50,
+
+  // Semantic
+  bg-success: #8fbc3a,
+  bg-success-light: #2a3010,
+  result-surface: #2a3010,
+  result-ink: #abd76c,
+  bg-danger: #e74c3c,
+  bg-danger-light: #3c1a1a,
+  bg-warning: #f39c12,
+  bg-warning-light: #3c2e10,
+  warning-ink: #ffda92,
+  warning-icon: #ffc551,
+  warning-emphasis: #ffc551,
+  warning-outline: #795d27,
+  avatar-surface: #3a3a1e,
+  bg-info: #5dade2,
+  bg-info-light: #1a2e3c,
+
+  // Tints (backgrounds — boosted alpha for dark bg visibility)
+  tint-yellow: #e8d44d20,
+  tint-red: #e74c3c40,
+  tint-green: #8fbc3a20,
+  tint-blue: #5dade220,
+  tint-orange: #f39c1220,
+  tint-gray: #a1a1aa40,
+  tint-ghost-light: #ffffff20,
+
+  // Text on dark surfaces (training, overlays)
+  text-on-dark: #ffffff,
+
+  // Alpha overlays
+  alpha-dark-100: rgba(0, 0, 0, 0.06),
+  alpha-dark-200: rgba(0, 0, 0, 0.1),
+  alpha-dark-400: rgba(0, 0, 0, 0.4),
+  alpha-dark-600: rgba(0, 0, 0, 0.6),
+  alpha-dark-800: rgba(0, 0, 0, 0.8),
+);
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+$font-family-base: 'Inter', sans-serif;
+$font-family-heading: 'Plus Jakarta Sans', sans-serif;
+$line-height-base: 1.4;
+
+$font-sizes: (
+  xxs: (
+    font-size: 10px,
+    line-height: 14px,
+  ),
+  xs: (
+    font-size: 12px,
+    line-height: 16px,
+  ),
+  s: (
+    font-size: 14px,
+    line-height: 20px,
+  ),
+  m: (
+    font-size: 16px,
+    line-height: 24px,
+  ),
+  button: (
+    font-size: 17px,
+    line-height: 24px,
+  ),
+  l: (
+    font-size: 18px,
+    line-height: 24px,
+  ),
+  xl: (
+    font-size: 20px,
+    line-height: 28px,
+  ),
+  h4: (
+    font-size: 20px,
+    line-height: 28px,
+  ),
+  h3: (
+    font-size: 24px,
+    line-height: 32px,
+  ),
+  h2: (
+    font-size: 28px,
+    line-height: 36px,
+  ),
+  h1: (
+    font-size: 32px,
+    line-height: 40px,
+  ),
+  display: (
+    font-size: 34px,
+    line-height: 42px,
+  ),
+);
+
+// ---------------------------------------------------------------------------
+// Border Radius (from Pencil design)
+// ---------------------------------------------------------------------------
+$radius-s: 8px;
+$radius-m: 12px;
+$radius-xl: 20px;
+$radius-2xl: 24px;
+$radius-full: 9999px;
+
+// ---------------------------------------------------------------------------
+// Component Sizing (from Pencil design)
+// ---------------------------------------------------------------------------
+$input-height: 52px;
+$input-radius: 16px;
+$button-height: 56px;
+$button-radius: 24px;
+
+// ---------------------------------------------------------------------------
+// Transitions
+// ---------------------------------------------------------------------------
+$transition-fast: 0.15s ease;
+$transition-normal: 0.2s ease;
+
+// Ui light is based on the current ui.pen variables. Dark is its UI adaptation.
+// SpeakBeak $light/$dark above remain unchanged.
+$reader-light: (
+  border-default: #dfeaf4,
+  border-hover: #526476,
+  border-focused: #086dc7,
+  border-error: #b91c1c,
+  bg-primary: #ffffff,
+  bg-card: #f5f9fc,
+  bg-card-dark: #eaf5ff,
+  bg-training: #162338,
+  brand-yellow: #e9bc55,
+  brand-blue: #75b9f1,
+  brand-green: #227344,
+  brand-orange: #ad650f,
+  brand-red: #b91c1c,
+  brand-purple: #7757ad,
+  text-primary: #162338,
+  text-secondary: #526476,
+  text-action: #086dc7,
+  alert-text: #b91c1c,
+  alert-background: #fff0f0,
+  alert-border: #f5cece,
+  alert-mark: #dc2626,
+  text-tertiary: #526476,
+  text-on-accent: #ffffff,
+  text-on-brand: #ffffff,
+  text-link: #086dc7,
+  tab-active: #086dc7,
+  tab-active-text: #ffffff,
+  tab-inactive: #526476,
+  bg-success: #227344,
+  bg-success-light: #edf8f1,
+  result-surface: #edf7f0,
+  result-ink: #227344,
+  bg-danger: #b91c1c,
+  bg-danger-light: #fff0ef,
+  bg-warning: #ad650f,
+  bg-warning-light: #fff5dc,
+  warning-ink: #7a560e,
+  warning-icon: #9c6b0a,
+  warning-emphasis: #b45309,
+  warning-outline: #ebd4a0,
+  avatar-surface: #e3eef2,
+  photo-surface: #f4f0e7,
+  photo-caption: #675e50,
+  bg-info: #086dc7,
+  bg-info-light: #eaf5ff,
+  tint-yellow: #fff5dc,
+  tint-red: #fff0ef,
+  tint-green: #edf8f1,
+  tint-blue: #eaf5ff,
+  tint-orange: #fff5dc,
+  tint-gray: #dfeaf4,
+  tint-ghost-light: #ffffff20,
+  text-on-dark: #ffffff,
+  alpha-dark-100: rgba(22, 35, 56, 0.06),
+  alpha-dark-200: rgba(22, 35, 56, 0.1),
+  alpha-dark-400: rgba(22, 35, 56, 0.4),
+  alpha-dark-600: rgba(22, 35, 56, 0.6),
+  alpha-dark-800: rgba(22, 35, 56, 0.8),
+  accent: #086dc7,
+  tint-accent: #eaf5ff,
+);
+$reader-dark: (
+  border-default: #34516b,
+  border-hover: #88a6bf,
+  border-focused: #75b9f1,
+  border-error: #ce4545,
+  bg-primary: #101c2c,
+  bg-card: #16283e,
+  bg-card-dark: #203952,
+  bg-training: #101c2c,
+  brand-yellow: #e9bc55,
+  brand-blue: #75b9f1,
+  brand-green: #76cc9a,
+  brand-orange: #e8bb67,
+  brand-red: #ce4545,
+  brand-purple: #bca3e6,
+  text-primary: #edf5fc,
+  text-secondary: #b2c7d9,
+  text-action: #75b9f1,
+  alert-text: #ffa4ab,
+  alert-background: #3c2530,
+  alert-border: #73404b,
+  alert-mark: #ff8e95,
+  text-tertiary: #b2c7d9,
+  text-on-accent: #ffffff,
+  text-on-brand: #162338,
+  text-link: #75b9f1,
+  tab-active: #75b9f1,
+  tab-active-text: #162338,
+  tab-inactive: #b2c7d9,
+  bg-success: #76cc9a,
+  bg-success-light: #1b392c,
+  result-surface: #1b392c,
+  result-ink: #76cc9a,
+  bg-danger: #ce4545,
+  bg-danger-light: #3c2530,
+  bg-warning: #e8bb67,
+  bg-warning-light: #3a321e,
+  warning-ink: #ffe0a0,
+  warning-icon: #e8bb67,
+  warning-emphasis: #ffbc68,
+  warning-outline: #786336,
+  avatar-surface: #203952,
+  bg-info: #75b9f1,
+  bg-info-light: #203952,
+  tint-yellow: #3a321e,
+  tint-red: #3c2530,
+  tint-green: #1b392c,
+  tint-blue: #203952,
+  tint-orange: #3a321e,
+  tint-gray: #34516b,
+  tint-ghost-light: #ffffff20,
+  text-on-dark: #ffffff,
+  alpha-dark-100: rgba(0, 0, 0, 0.06),
+  alpha-dark-200: rgba(0, 0, 0, 0.1),
+  alpha-dark-400: rgba(0, 0, 0, 0.4),
+  alpha-dark-600: rgba(0, 0, 0, 0.6),
+  alpha-dark-800: rgba(0, 0, 0, 0.8),
+  accent: #75b9f1,
+  tint-accent: #203952,
+);

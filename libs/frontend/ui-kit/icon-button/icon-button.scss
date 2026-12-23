@@ -1,0 +1,127 @@
+@use '../styles/mixins' as mixins;
+@use '../styles/variables' as vars;
+
+:host {
+  display: inline-flex;
+}
+
+.icon-button {
+  @include mixins.flex-center;
+  @include mixins.button-reset;
+  flex-shrink: 0;
+  transition: opacity vars.$transition-normal;
+  // Default size 40
+  width: var(--ui-icon-button-size, 40px);
+  height: var(--ui-icon-button-size, 40px);
+  border-radius: var(--ui-icon-button-radius, #{vars.$radius-xl});
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  &:disabled {
+    opacity: var(--ui-icon-button-disabled-opacity, 0.4);
+    cursor: not-allowed;
+  }
+
+  // --- Sizes ---------------------------------------------------------------
+
+  &--28 {
+    width: 28px;
+    height: 28px;
+    border-radius: vars.$radius-full;
+  }
+  &--32 {
+    width: 32px;
+    height: 32px;
+    border-radius: vars.$radius-full;
+  }
+  &--36 {
+    width: 36px;
+    height: 36px;
+    border-radius: vars.$radius-full;
+  }
+  // 40 = default
+  &--44 {
+    width: 44px;
+    height: 44px;
+    border-radius: vars.$radius-full;
+  }
+  &--48 {
+    width: 48px;
+    height: 48px;
+    border-radius: vars.$radius-full;
+  }
+  &--52 {
+    width: 52px;
+    height: 52px;
+    border-radius: vars.$radius-full;
+  }
+  &--56 {
+    width: 56px;
+    height: 56px;
+    border-radius: vars.$radius-full;
+  }
+  &--64 {
+    width: 64px;
+    height: 64px;
+    border-radius: vars.$radius-full;
+  }
+  &--72 {
+    width: 72px;
+    height: 72px;
+    border-radius: vars.$radius-full;
+  }
+  &--80 {
+    width: 80px;
+    height: 80px;
+    border-radius: vars.$radius-full;
+  }
+
+  // --- Colors --------------------------------------------------------------
+
+  &--default {
+    background: var(--ui-bg-card);
+    color: var(--ui-text-primary);
+  }
+
+  &--primary {
+    background: var(--ui-accent);
+    color: var(--ui-text-on-brand);
+  }
+
+  &--danger {
+    background: var(--ui-brand-red);
+    color: var(--ui-text-on-accent);
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--ui-text-primary);
+  }
+
+  &--ghost-light {
+    background: var(--ui-tint-ghost-light);
+    color: var(--ui-text-on-dark);
+  }
+
+  &--brand-tint {
+    background: var(--ui-tint-accent);
+    color: var(--ui-accent);
+  }
+
+  &--danger-tint {
+    background: var(--ui-tint-red);
+    color: var(--ui-brand-red);
+  }
+
+  &--success-tint {
+    background: var(--ui-tint-green);
+    color: var(--ui-brand-green);
+  }
+
+  &--warning-tint {
+    background: var(--ui-tint-orange);
+    color: var(--ui-brand-orange);
+  }
+}

@@ -1,0 +1,86 @@
+<form #form (input)="clearFeedback()" (submit)="submit($event, form)">
+  @if (channelError()) {
+    <p role="status">Channel updates unavailable. Retrying...</p>
+  } @else if (channelsLoading()) {
+    <p role="status">Loading channels...</p>
+  } @else if (!channels().length) {
+    <p role="status">No channels available.</p>
+  }
+  <fieldset [disabled]="busy()">
+    <label>
+      Channel
+      <select uiInput name="channel" required>
+        @for (c of channels(); track c.id) {
+          <option [value]="c.id">{{ c.name }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Message type
+      <select
+        uiInput
+        name="type"
+        #typeSelect
+        (change)="selectMessageType(typeSelect.value)"
+      >
+        <option
+          [value]="MessageType.Text"
+          [selected]="messageType() === MessageType.Text"
+        >
+          Text
+        </option>
+        <option
+          [value]="MessageType.Image"
+          [selected]="messageType() === MessageType.Image"
+        >
+          Image
+        </option>
+      </select>
+    </label>
+    @if (messageType() === MessageType.Text) {
+      <label>
+        Message
+        <textarea
+          uiInput
+          name="text"
+          rows="5"
+          [maxLength]="textLimit"
+          required
+        ></textarea>
+      </label>
+    } @else {
+      <reader-image-picker />
+    }
+    <label>
+      Expires after (minutes)
+      <input
+        uiInput
+        name="ttl"
+        type="number"
+        value="10"
+        min="1"
+        [max]="ttlLimit"
+        step="1"
+        required
+      />
+    </label>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    @if (sent()) {
+      <p role="status">{{ sent() }}</p>
+    }
+    <ui-button
+      type="submit"
+      [size]="UiButtonSize.Large"
+      [fullWidth]="false"
+      [loading]="busy()"
+      [disabled]="
+        !channels().length ||
+        (messageType() === MessageType.Image && !picker()?.selected())
+      "
+    >
+      Send message
+    </ui-button>
+  </fieldset>
+</form>

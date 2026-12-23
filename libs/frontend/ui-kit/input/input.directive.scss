@@ -1,0 +1,129 @@
+@use '../styles/variables' as vars;
+@use '../styles/mixins' as mixins;
+
+// =============================================================================
+// ui-input — shared input directive styles
+// Applied via [uiInput] attribute selector
+// =============================================================================
+
+:host {
+  width: 100%;
+  height: var(--ui-input-height, #{vars.$input-height});
+  padding: 0 16px;
+  border-radius: var(--ui-input-radius, #{vars.$input-radius});
+  border: var(--ui-input-border, 0px) solid var(--ui-border-default);
+  background: var(--ui-bg-card);
+  font-family: var(--ui-font-body, #{vars.$font-family-base});
+  @include mixins.font-size(s);
+  font-size: var(--ui-input-font-size, 14px);
+  line-height: 22px; // override: taller for input vertical centering
+  color: var(--ui-text-primary);
+  outline: none;
+  box-sizing: border-box;
+  transition: box-shadow vars.$transition-normal;
+
+  &::placeholder {
+    color: var(--ui-text-tertiary);
+  }
+
+  &:focus {
+    border: 1px solid var(--ui-focus-ring, var(--ui-accent));
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:-webkit-autofill {
+    box-shadow: 0 0 0 1000px var(--ui-bg-card) inset !important;
+    -webkit-text-fill-color: var(--ui-text-primary) !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Compact variant (schedule time inputs)
+// ---------------------------------------------------------------------------
+:host(.ui-input--compact) {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: vars.$radius-s;
+  border: 1px solid var(--ui-border-default);
+  @include mixins.font-size(s);
+  font-weight: 500;
+  text-align: center;
+  min-width: 80px;
+  transition: border-color vars.$transition-fast;
+
+  &:focus {
+    border-color: var(--ui-accent);
+    box-shadow: none;
+    outline: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Input with action button (password toggle)
+// ---------------------------------------------------------------------------
+:host(.ui-input--has-action) {
+  padding-right: 46px;
+}
+
+// ---------------------------------------------------------------------------
+// Select dropdown
+// ---------------------------------------------------------------------------
+:host(.ui-input--select) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+// ---------------------------------------------------------------------------
+// Textarea
+// ---------------------------------------------------------------------------
+:host(.ui-input--textarea) {
+  height: auto;
+  min-height: 80px;
+  padding: 12px 16px;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+:host:focus-visible {
+  outline: none;
+  border: 1px solid var(--ui-focus-ring, var(--ui-accent));
+  box-shadow: none;
+}
+
+:host(.ui-input--message) {
+  height: auto;
+  min-height: 46px;
+  max-height: 140px;
+  field-sizing: content;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 22px;
+  resize: none;
+  font-size: var(--ui-message-input-size, 14px);
+  line-height: 20px;
+  &::placeholder {
+    color: var(--ui-text-secondary);
+  }
+}
+
+:host(.ui-input--message):focus,
+:host(.ui-input--message):focus-visible {
+  border-color: var(--ui-focus-ring, var(--ui-accent));
+  outline: none;
+  box-shadow: none;
+}
+
+:host(.ng-touched.ng-invalid),
+:host([aria-invalid='true']),
+:host([aria-invalid='true']):focus,
+:host([aria-invalid='true']):focus-visible {
+  border: 1px solid var(--ui-border-error);
+}
