@@ -1,0 +1,12 @@
+[
+  {
+    "id": "CR-1",
+    "title": "Реализовать ленту сообщений с истечением срока",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "feature"
+    ]
+  }
+]

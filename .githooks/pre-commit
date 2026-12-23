@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+node scripts/design-gate.mjs --staged
+git diff --cached --check
