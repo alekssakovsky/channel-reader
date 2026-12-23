@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: reader
+      POSTGRES_PASSWORD: local_reader
+      POSTGRES_DB: channel_reader
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+      - reader-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reader -d channel_reader"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+volumes:
+  reader-data:
