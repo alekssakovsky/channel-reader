@@ -58,5 +58,15 @@
     "labels": [
       "architecture"
     ]
+  },
+  {
+    "id": "CR-7",
+    "title": "Вынести контекст сообщений в библиотеки по архитектуре FotoClass",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "architecture"
+    ]
   }
 ]

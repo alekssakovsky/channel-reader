@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MessageType, maxImageBytes, maxTextLength, maxTtlMinutes, readBatchLimit, type NewMessage, type ReadReceiptBatch } from '../../../libs/shared/contracts.js';
+import { MessageType, maxImageBytes, maxTextLength, maxTtlMinutes, readBatchLimit, type NewMessage, type ReadReceiptBatch } from '../../../shared/contracts.js';
 
 export const receiptBatch: z.ZodType<ReadReceiptBatch> = z.object({ messageIds: z.array(z.int().positive().max(2147483647)).min(1).max(readBatchLimit) });
 const ttlMinutes = z.int().min(1).max(maxTtlMinutes);

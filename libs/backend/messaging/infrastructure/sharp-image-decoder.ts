@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import sharp from 'sharp';
-import { maxImageBytes } from '../../../libs/shared/contracts.js';
-import type { ImageDecoder } from './publish-message.js';
+import { maxImageBytes } from '../../../shared/contracts.js';
+import type { ImageDecoder } from '../application/publish-message.js';
 
 @Injectable()
 export class SharpImageDecoder implements ImageDecoder {
