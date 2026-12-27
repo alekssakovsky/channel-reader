@@ -22,15 +22,15 @@ import {
   type TreeValidationResult,
   type ValidationResult,
 } from '@angular/forms/signals';
-import { UiButton, UiButtonSize, UiInput } from '../../ui-kit';
+import { UiButton, UiButtonSize, UiInput } from '@channel-reader/ui-kit';
 import {
   MessageType,
   maxTextLength,
   maxTtlMinutes,
   type Channel,
-} from '../../../shared/contracts';
-import { ImagePicker, type SelectedImage } from '../ui/image-picker/image-picker';
-import { DeliveryStatus, MessagingFacade } from '../domain';
+} from '@channel-reader/contracts';
+import { ImagePicker, type SelectedImage } from '@channel-reader/messaging/ui';
+import { DeliveryStatus, MessagingFacade } from '@channel-reader/messaging/domain';
 
 interface ComposeDraft {
   channelId: string;

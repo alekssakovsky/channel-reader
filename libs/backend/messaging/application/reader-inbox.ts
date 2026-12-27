@@ -1,6 +1,6 @@
-import type { Channel, Message, Snapshot } from '../../../shared/contracts.js';
-import { receiptBatch } from '../domain/message-policy.js';
-import type { InboxRepository } from './message-repository.js';
+import type { Channel, Message, Snapshot } from '@channel-reader/contracts';
+import { receiptBatch } from '../domain/message-policy';
+import type { InboxRepository } from './message-repository';
 
 export class ReaderInbox {
   constructor(private readonly repository: InboxRepository) {}

@@ -68,5 +68,15 @@
     "labels": [
       "architecture"
     ]
+  },
+  {
+    "id": "CR-8",
+    "title": "Привести серверные импорты и сборку к соглашениям FotoClass",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "architecture"
+    ]
   }
 ]

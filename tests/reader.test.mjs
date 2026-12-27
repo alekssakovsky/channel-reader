@@ -11,7 +11,7 @@ import { chromium, expect } from '@playwright/test';
 import postgres from 'postgres';
 
 /** @import {Page, Locator} from '@playwright/test' */
-/** @import {Channel, Message, Snapshot} from '../libs/shared/contracts.js' */
+/** @import {Channel, Message, Snapshot} from '@channel-reader/contracts' */
 /** @typedef {typeof window & {reappeared?: boolean, setReaderTabHidden?: (value: boolean) => void}} TestWindow */
 
 test('application sources and browser bundle are independent of the donor namespace', async () => {
@@ -45,7 +45,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
   await new Promise(resolve => portProbe.listen(0, '127.0.0.1', () => resolve(undefined)));
   const port = /** @type {import('node:net').AddressInfo} */ (portProbe.address()).port;
   await new Promise(resolve => portProbe.close(resolve));
-  service = spawn(process.execPath, ['dist/api/apps/api/server.js'], {
+  service = spawn(process.execPath, ['dist/api/server.cjs'], {
     env: { ...process.env, PORT: String(port), DATABASE_URL: serverUrl + name },
     stdio: 'ignore'
   });

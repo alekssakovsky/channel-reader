@@ -1,9 +1,10 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "strict": true,
     "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "rootDir": "../..",
@@ -14,6 +15,8 @@
     ]
   },
   "include": [
-    "*.ts"
+    "*.ts",
+    "../../libs/backend/**/*.ts",
+    "../../libs/shared/**/*.ts"
   ]
 }

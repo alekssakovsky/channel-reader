@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@channel-reader/contracts": ["./libs/shared/contracts.ts"],
+      "@channel-reader/backend/messaging": ["./libs/backend/messaging/index.ts"],
+      "@channel-reader/appearance": ["./libs/frontend/appearance/index.ts"],
+      "@channel-reader/layout": ["./libs/frontend/layout/index.ts"],
+      "@channel-reader/ui": ["./libs/frontend/ui/index.ts"],
+      "@channel-reader/ui-kit": ["./libs/frontend/ui-kit/index.ts"],
+      "@channel-reader/workspace-shell": ["./libs/frontend/workspace-shell/index.ts"],
+      "@channel-reader/messaging/domain": ["./libs/frontend/messaging/domain/index.ts"],
+      "@channel-reader/messaging/feature-compose": ["./libs/frontend/messaging/feature-compose/index.ts"],
+      "@channel-reader/messaging/feature-reader": ["./libs/frontend/messaging/feature-reader/index.ts"],
+      "@channel-reader/messaging/ui": ["./libs/frontend/messaging/ui/index.ts"]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { InjectionToken, type Type } from '@angular/core';
-import type { UiLayoutItem } from '../layout';
+import type { UiLayoutItem } from '@channel-reader/layout';
 
 export interface WorkspaceRoute extends UiLayoutItem {
   component: Type<unknown>;

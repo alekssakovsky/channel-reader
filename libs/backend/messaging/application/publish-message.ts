@@ -1,6 +1,6 @@
-import { MessageType, type CreatedMessage } from '../../../shared/contracts.js';
-import { messageDraft } from '../domain/message-policy.js';
-import type { MessageWriter } from './message-repository.js';
+import { MessageType, type CreatedMessage } from '@channel-reader/contracts';
+import { messageDraft } from '../domain/message-policy';
+import type { MessageWriter } from './message-repository';
 
 export interface ImageDecoder {
   canDecode(content: string): Promise<boolean>;

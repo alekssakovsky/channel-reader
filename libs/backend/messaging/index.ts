@@ -1,1 +1,1 @@
-export { MessagingModule } from './messaging.module.js';
+export { MessagingModule } from './messaging.module';

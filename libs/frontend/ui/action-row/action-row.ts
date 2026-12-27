@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { UiIcon, UiIconName } from '../../ui-kit';
+import { UiIcon, UiIconName } from '@channel-reader/ui-kit';
 
 @Component({
   selector: 'ui-action-row',

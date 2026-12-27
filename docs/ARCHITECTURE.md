@@ -10,6 +10,8 @@ Channel Reader has one messaging context. Each message belongs to a channel and 
 | [API bootstrap](../apps/api/server.ts) | Start Nest with the messaging module, serve the compiled web app and enable shutdown hooks. |
 | [Shared contracts](../libs/shared/contracts.ts) | HTTP payloads, message kinds and limits used by the browser and server. |
 
+Local TypeScript imports omit file extensions. Libraries use their public names such as `@channel-reader/contracts` and `@channel-reader/backend/messaging`. The [workspace path map](../tsconfig.base.json) is shared by TypeScript, Angular and the [API build](../apps/api/webpack.config.mjs). Webpack uses the TypeScript compiler for Nest decorator metadata and writes a Node CommonJS entry to `dist/api/server.cjs`. Runtime packages, including Sharp and PostgreSQL, are loaded from `node_modules`.
+
 ## Browser
 
 The [Reader](../libs/frontend/messaging/feature-reader/channel-reader.ts) and [Compose](../libs/frontend/messaging/feature-compose/admin-composer.ts) features share one [messaging facade](../libs/frontend/messaging/domain/application/messaging.facade.ts). It exposes read-only signals and actions for opening a channel, acknowledging shown messages and publishing. The [store](../libs/frontend/messaging/domain/+state/reader.store.ts) owns the channel and feed snapshots, four-second polling, cancellation, retry and the server-calibrated expiry clock. The [HTTP adapter](../libs/frontend/messaging/domain/infrastructure/messaging-api.ts) sends requests and translates delivery failures into statuses the form can display.

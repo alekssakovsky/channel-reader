@@ -1,4 +1,4 @@
-import type { Channel, CreatedMessage, Message, NewMessage, Snapshot } from '../../../shared/contracts.js';
+import type { Channel, CreatedMessage, Message, NewMessage, Snapshot } from '@channel-reader/contracts';
 
 export interface InboxRepository {
   channels(user: number): Promise<Snapshot<Channel>>;

@@ -8,14 +8,14 @@ import {
   signal,
   type WritableSignal,
 } from '@angular/core';
-import { MessageType } from '../../../shared/contracts';
-import { UiActionRow, UiMessageBubble } from '../../ui';
+import { MessageType } from '@channel-reader/contracts';
+import { UiActionRow, UiMessageBubble } from '@channel-reader/ui';
 import {
   UiBadge, UiBadgeTone, UiBadgeVariant, UiButton, UiButtonSize, UiButtonVariant,
   UiCard, UiCardPadding, UiIconName,
-} from '../../ui-kit';
-import { MessagingFacade } from '../domain';
-import { MessageImage } from '../ui/message-image/message-image';
+} from '@channel-reader/ui-kit';
+import { MessagingFacade } from '@channel-reader/messaging/domain';
+import { MessageImage } from '@channel-reader/messaging/ui';
 
 @Component({
   selector: 'reader-channel-feed',

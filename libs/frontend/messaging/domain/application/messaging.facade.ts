@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal, type Signal, type WritableSignal } from '@angular/core';
-import type { Channel, Message, NewMessage } from '../../../../shared/contracts';
+import type { Channel, Message, NewMessage } from '@channel-reader/contracts';
 import { ReaderStore, type ChannelRow } from '../+state/reader.store';
 import { MessagingApi } from '../infrastructure/messaging-api';
 import type { DeliveryStatus } from '../model/delivery-status';

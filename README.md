@@ -21,9 +21,9 @@ Use the palette button at the top right of either screen to cycle through blue, 
 
 ## Development
 
-With dependencies installed and Docker running, run `npm run dev` and open http://127.0.0.1:4200. This starts PostgreSQL, compiles the API, then runs NestJS and Angular together. Ctrl+C stops both servers and leaves PostgreSQL running. Restart the command after API changes.
+With dependencies installed and Docker running, run `npm run dev` and open http://127.0.0.1:4200. This starts PostgreSQL, builds the API with Webpack, then runs NestJS and Angular together. Ctrl+C stops both servers and leaves PostgreSQL running. Restart the command after API changes.
 
-Angular updates the page when you save frontend changes. The dev server proxies `/api/**` to NestJS at http://127.0.0.1:4319.
+Angular updates the page when you save frontend changes. To rebuild only the server, run `npm run build:api`. The dev server proxies `/api/**` to NestJS at http://127.0.0.1:4319.
 
 ## Send a message
 

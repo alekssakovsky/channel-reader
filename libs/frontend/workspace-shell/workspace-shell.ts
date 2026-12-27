@@ -11,8 +11,8 @@ import {
   type WritableSignal,
 } from '@angular/core';
 import { NgComponentOutlet } from '@angular/common';
-import { AppearanceControls } from '../appearance';
-import { UiLayout, UiLayoutActions } from '../layout';
+import { AppearanceControls } from '@channel-reader/appearance';
+import { UiLayout, UiLayoutActions } from '@channel-reader/layout';
 import { WORKSPACE_CONFIG, type WorkspaceConfig, type WorkspaceRoute } from './workspace-routes';
 
 @Component({

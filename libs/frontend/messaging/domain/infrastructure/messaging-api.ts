@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom, type Observable } from 'rxjs';
-import type { Channel, CreatedMessage, Message, NewMessage, ReadReceiptBatch, Snapshot } from '../../../../shared/contracts';
+import type { Channel, CreatedMessage, Message, NewMessage, ReadReceiptBatch, Snapshot } from '@channel-reader/contracts';
 import { DeliveryStatus } from '../model/delivery-status';
 
 interface ReaderRequestOptions {

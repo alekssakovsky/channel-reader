@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { PublishMessage } from './application/publish-message.js';
-import { ReaderInbox } from './application/reader-inbox.js';
-import { PostgresMessages } from './infrastructure/postgres-messages.js';
-import { SharpImageDecoder } from './infrastructure/sharp-image-decoder.js';
-import { ChannelsController } from './rest-api/channels.controller.js';
+import { PublishMessage } from './application/publish-message';
+import { ReaderInbox } from './application/reader-inbox';
+import { PostgresMessages } from './infrastructure/postgres-messages';
+import { SharpImageDecoder } from './infrastructure/sharp-image-decoder';
+import { ChannelsController } from './rest-api/channels.controller';
 
 @Module({
   controllers: [ChannelsController],

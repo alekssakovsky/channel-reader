@@ -2,7 +2,7 @@ import { MessagingApi } from '../infrastructure/messaging-api';
 import { computed, DestroyRef, effect, inject, Injectable, signal, type EffectCleanupRegisterFn, type Signal, type WritableSignal } from '@angular/core';
 import { catchError, EMPTY, exhaustMap, merge, type Observable, Subject, switchMap, tap, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { readBatchLimit, type Channel, type Message, type Snapshot } from '../../../../shared/contracts';
+import { readBatchLimit, type Channel, type Message, type Snapshot } from '@channel-reader/contracts';
 
 interface ChannelFeed {
   channel: number;

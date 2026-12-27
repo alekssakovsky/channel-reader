@@ -10,13 +10,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { UiScrollArea } from '../../ui-kit';
+import { UiScrollArea } from '@channel-reader/ui-kit';
 import {
   UiBottomNav,
   UiNavItem,
   UiNavOrientation,
   type UiNavItemData,
-} from '../../ui';
+} from '@channel-reader/ui';
 import { UiLayoutActions } from './layout-slots';
 
 export const UiLayoutWidth = {

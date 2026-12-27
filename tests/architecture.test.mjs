@@ -3,19 +3,42 @@ import { glob, readFile } from 'node:fs/promises';
 import { posix } from 'node:path';
 import test from 'node:test';
 import ts from 'typescript';
+import workspace from '../tsconfig.base.json' with { type: 'json' };
 
 const entryPoints = new Set(['apps/web/main.ts', 'apps/web/app.routes.ts', 'apps/api/server.ts']);
+
+const libraryRoots = Object.values(workspace.compilerOptions.paths)
+  .map(([entry]) => posix.normalize(entry).replace(/(?:\/index)?\.ts$/, ''));
+
+/** @param {string} file */
+function libraryOf(file) {
+  const path = file.replace(/\.ts$/, '');
+  return libraryRoots.find(root => path === root || path.startsWith(root + '/'));
+}
 
 /** @param {string} source */
 function checkLocation(source) {
   if (source.startsWith('apps/')) assert.ok(entryPoints.has(source), 'Move feature code into a library: ' + source);
+  if (source.startsWith('libs/')) assert.ok(libraryOf(source), 'Missing public library entry for ' + source);
 }
 
 /** @param {string} source @param {string} target */
 function checkImport(source, target) {
-  const local = target.startsWith('.');
-  const dependency = local ? posix.normalize(posix.join(posix.dirname(source), target)) : target;
-  const edge = source + ' imports ' + target;
+  const edge = `${source} imports ${target}`;
+  const relative = target.startsWith('.');
+  const alias = target.startsWith('@channel-reader/');
+  const local = relative || alias;
+  const entry = workspace.compilerOptions.paths[target]?.[0];
+  if (alias) assert.ok(entry, edge);
+  if (relative) assert.doesNotMatch(target, /\.(?:[cm]?[jt]s)$/, edge);
+  const dependency = entry
+    ? posix.normalize(entry).replace(/(?:\/index)?\.ts$/, '')
+    : relative ? posix.normalize(posix.join(posix.dirname(source), target)) : target;
+  if (local && dependency.startsWith('libs/')) {
+    const owner = libraryOf(dependency);
+    assert.ok(owner, edge);
+    assert.equal(alias, owner !== libraryOf(source), edge);
+  }
 
   if (source.startsWith('apps/')) {
     assert.doesNotMatch(dependency, /^(postgres|sharp)$/, edge);
@@ -27,7 +50,7 @@ function checkImport(source, target) {
       assert.match(dependency, /^libs\/frontend\/(?:[^/]+|[^/]+\/feature-[^/]+)$/, edge);
     }
     if (dependency.startsWith('libs/') && source.startsWith('apps/api/')) {
-      assert.match(dependency, /^libs\/backend\/[^/]+\/index\.js$/, edge);
+      assert.match(dependency, /^libs\/backend\/[^/]+$/, edge);
     }
   }
   if (source.startsWith('libs/')) assert.doesNotMatch(dependency, /^apps\//, edge);
@@ -81,7 +104,14 @@ test('the boundary check rejects application-owned features and UI dependencies 
   assert.throws(() => checkLocation('apps/web/reader.store.ts'), assert.AssertionError);
   assert.throws(() => checkImport('apps/web/main.ts', './reader.store'), assert.AssertionError);
   assert.throws(() => checkImport('apps/api/server.ts', './messaging/publish-message'), assert.AssertionError);
+  assert.throws(() => checkImport('libs/frontend/messaging/feature-compose/admin-composer.ts', '../ui/image-picker/image-picker'), assert.AssertionError);
+  assert.throws(() => checkImport('libs/frontend/workspace-shell/workspace-shell.ts', '../appearance/appearance-controls'), assert.AssertionError);
+  assert.throws(() => checkImport('libs/backend/messaging/application/publish-message.ts', '../../../shared/contracts'), assert.AssertionError);
+  assert.throws(() => checkImport('libs/frontend/ui-kit/button/button.ts', '@channel-reader/ui-kit'), assert.AssertionError);
   const facade = 'libs/frontend/messaging/domain/application/messaging.facade.ts';
   assert.throws(() => checkImport(facade, '../../ui/message-image/message-image'), assert.AssertionError);
   assert.throws(() => checkImport(facade, '../../../ui-kit'), assert.AssertionError);
+  assert.throws(() => checkImport(facade, '@channel-reader/ui-kit'), assert.AssertionError);
+  assert.throws(() => checkImport('apps/api/server.ts', '@channel-reader/backend/missing'), assert.AssertionError);
+  assert.throws(() => checkImport('libs/backend/messaging/messaging.module.ts', './application/publish-message.js'), assert.AssertionError);
 });

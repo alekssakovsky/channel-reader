@@ -15,8 +15,8 @@ import {
   UiButtonVariant,
   UiIcon,
   UiIconName,
-} from '../../../ui-kit';
-import { maxImageBytes } from '../../../../shared/contracts';
+} from '@channel-reader/ui-kit';
+import { maxImageBytes } from '@channel-reader/contracts';
 
 export interface SelectedImage {
   name: string;

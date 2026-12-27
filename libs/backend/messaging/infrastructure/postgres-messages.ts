@@ -1,7 +1,7 @@
 import { Injectable, OnApplicationShutdown } from '@nestjs/common';
 import postgres, { type PendingQuery, type Row, type Sql } from 'postgres';
-import type { Channel, CreatedMessage, Message, NewMessage, Snapshot } from '../../../shared/contracts.js';
-import type { InboxRepository, MessageWriter } from '../application/message-repository.js';
+import type { Channel, CreatedMessage, Message, NewMessage, Snapshot } from '@channel-reader/contracts';
+import type { InboxRepository, MessageWriter } from '../application/message-repository';
 
 @Injectable()
 export class PostgresMessages implements InboxRepository, MessageWriter, OnApplicationShutdown {
