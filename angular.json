@@ -5,6 +5,11 @@
       "projectType": "application",
       "root": "apps/web",
       "sourceRoot": "apps/web",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -13,11 +18,12 @@
             "index": "apps/web/index.html",
             "browser": "apps/web/main.ts",
             "tsConfig": "apps/web/tsconfig.json",
+            "inlineStyleLanguage": "scss",
             "styles": [
               "node_modules/@fontsource-variable/nunito-sans/index.css",
               "node_modules/overlayscrollbars/styles/overlayscrollbars.css",
               "libs/frontend/ui-kit/styles/base.scss",
-              "apps/web/styles.css"
+              "apps/web/styles.scss"
             ]
           },
           "configurations": {

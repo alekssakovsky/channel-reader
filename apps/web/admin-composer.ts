@@ -48,7 +48,7 @@ interface ComposeDraft {
   selector: 'reader-admin',
   imports: [FormRoot, FormField, UiInput, UiButton, ImagePicker],
   templateUrl: './admin-composer.html',
-  styleUrl: './admin-composer.css',
+  styleUrl: './admin-composer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminComposer {

@@ -40,7 +40,7 @@ function next<T>(choices: readonly T[], current: T): T {
   selector: 'reader-appearance-controls',
   imports: [UiIcon, UiIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './appearance-controls.css',
+  styleUrl: './appearance-controls.scss',
   template: `
     <ui-icon-button
       [size]="UiIconButtonSize.Touch"

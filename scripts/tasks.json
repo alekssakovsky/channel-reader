@@ -28,5 +28,15 @@
     "labels": [
       "frontend"
     ]
+  },
+  {
+    "id": "CR-4",
+    "title": "Перевести стили приложения на SCSS",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "frontend"
+    ]
   }
 ]

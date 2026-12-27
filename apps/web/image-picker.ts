@@ -27,7 +27,7 @@ export interface SelectedImage {
   selector: 'reader-image-picker',
   imports: [UiButton, UiIcon],
   templateUrl: './image-picker.html',
-  styleUrl: './image-picker.css',
+  styleUrl: './image-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImagePicker implements FormValueControl<SelectedImage | null> {
