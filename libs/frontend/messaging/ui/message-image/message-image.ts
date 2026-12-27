@@ -10,6 +10,7 @@ import {
 @Component({
   selector: 'reader-image',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './message-image.scss',
   template: `
     @if (unavailable()) {
       <p>Image unavailable</p>

@@ -1,7 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { Observable } from 'rxjs';
-import type { Channel, CreatedMessage, Message, NewMessage, ReadReceiptBatch, Snapshot } from '../../libs/shared/contracts';
+import { firstValueFrom, type Observable } from 'rxjs';
+import type { Channel, CreatedMessage, Message, NewMessage, ReadReceiptBatch, Snapshot } from '../../../../shared/contracts';
+import { DeliveryStatus } from '../model/delivery-status';
 
 interface ReaderRequestOptions {
   params: { userId: number };
@@ -25,7 +26,14 @@ export class MessagingApi {
     return this.http.post<void>(`/api/channels/${channel}/reads`, receipts, this.readerOptions);
   }
 
-  publish(channel: number, draft: NewMessage): Observable<CreatedMessage> {
-    return this.http.post<CreatedMessage>(`/api/channels/${channel}/messages`, draft, { timeout: 15000 });
+  async publish(channel: number, draft: NewMessage): Promise<DeliveryStatus> {
+    try {
+      await firstValueFrom(this.http.post<CreatedMessage>(`/api/channels/${channel}/messages`, draft, { timeout: 15000 }));
+      return DeliveryStatus.Sent;
+    } catch (error) {
+      return error instanceof HttpErrorResponse && error.status >= 400 && error.status < 500
+        ? DeliveryStatus.Rejected
+        : DeliveryStatus.Unconfirmed;
+    }
   }
 }

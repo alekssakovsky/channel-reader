@@ -628,6 +628,10 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await view.goBack();
       await expect(view).toHaveURL(/#admin$/);
       await expect(submit).toBeVisible();
+      await view.goForward();
+      await expect(view).toHaveURL(/#reader$/);
+      await expect(view.getByRole('region', {name:'Channel messages'}).getByRole('heading', {name:'Random'})).toBeVisible();
+      await expect(view.getByRole('navigation', {name:'Channels',exact:true})).toBeHidden();
     } finally { await view.close(); }
   });
   await t.test('Compose validates the active draft and publishes only once during a pending send', async () => {

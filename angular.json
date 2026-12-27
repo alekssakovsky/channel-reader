@@ -23,7 +23,7 @@
               "node_modules/@fontsource-variable/nunito-sans/index.css",
               "node_modules/overlayscrollbars/styles/overlayscrollbars.css",
               "libs/frontend/ui-kit/styles/base.scss",
-              "apps/web/styles.scss"
+              "libs/frontend/appearance/document.scss"
             ]
           },
           "configurations": {

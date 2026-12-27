@@ -1,0 +1,14 @@
+:root[data-ui-palette='reader'] {
+  --ui-font-body: 'Nunito Sans Variable', sans-serif;
+  --ui-font-heading: 'Nunito Sans Variable', sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+app-root {
+  display: block;
+  height: 100dvh;
+}

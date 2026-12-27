@@ -4,7 +4,7 @@
 
 **What I changed in the AI's output, and why.** I rejected the first UI sign-off. The AI checked that **Send message** worked, although its own screenshot showed the label touching both edges. I also spotted a Russian browser button inside the English upload form. The test had inserted a file directly. The button now has 24 px on each side. The upload control uses the UI kit, and the tests operate it by keyboard in both locales. I asked for a desktop and mobile walkthrough. It also caught a wrong background when the system theme was dark.
 
-I flagged Twig names in the components. Review then uncovered a default brand hidden by the app's own branding. The layout now takes its brand from the host. I asked for the colour and theme controls in the shared header and for read and publish rules to stay outside the UI kit.
+I flagged Twig names in the components. Review then uncovered a default brand hidden by the app's own branding. The layout now takes its brand from the host. I asked for colour and theme controls in the shared header and for the messaging code to live in libraries. I can now follow a read receipt from the screen through the facade and API to the database.
 
 The message type was repeated as string literals in templates and TypeScript. I asked for one contract shared with the API, explicit field and return types, and private writable state. I also asked for readable styles, shorter imports, neutral naming for the agent tools, and removal of unused layout code. A clean build had missed a WebStorm import diagnostic, so we checked it in the editor. Two earlier fixes were functional: return the complete latest message and prevent a late response from moving the clock backwards and briefly restoring an expired message.
 

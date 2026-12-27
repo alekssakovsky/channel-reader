@@ -1,20 +1,30 @@
 # Architecture
 
-The messaging context contains channels, expiring messages and per-user read receipts. A message belongs to one channel and is active strictly before its expiry. A receipt belongs to one message and one user. Opening a channel records only active messages rendered in the visible feed. Reader and Compose are two interfaces to this same model.
+Channel Reader has one messaging context. Each message belongs to a channel and is active strictly before its expiry. Each read receipt identifies a message and a reader. Reader and Compose are two views of this context.
 
-## Server
+## Entry points
 
-- `apps/api/messaging/message-policy.ts` defines the accepted message drafts, lifetime limits and receipt batches. The policy has no database, browser or HTTP dependency.
-- `PublishMessage` runs the publication use case against a narrow writer interface and an image-decoding function. It rejects invalid content before writing. Its result distinguishes successful publication, invalid input and a missing channel.
-- `ChannelsController` translates HTTP IDs, bodies and results. `server.ts` wires the Nest providers, the Sharp decoder and the PostgreSQL adapter.
-- `PostgresMessages` uses parameterized SQL directly. PostgreSQL determines creation and expiry together. A single conditional insert records receipts only for requested active IDs in the selected channel. The existing composite primary key makes retries safe. Both channel summaries and feeds use the same projection, read rule and creation-time/ID ordering.
+| Location | Responsibility |
+| --- | --- |
+| [Web bootstrap](../apps/web/main.ts) and [routes](../apps/web/app.routes.ts) | Bootstrap Angular and map `#reader` and `#admin` to feature components. The first route is the default. |
+| [API bootstrap](../apps/api/server.ts) | Start Nest with the messaging module, serve the compiled web app and enable shutdown hooks. |
+| [Shared contracts](../libs/shared/contracts.ts) | HTTP payloads, message kinds and limits used by the browser and server. |
 
 ## Browser
 
-`MessagingApi` owns the typed HTTP calls for both screens. `ReaderStore` owns selection, polling, error states, refresh cancellation and local expiry on the server-calibrated clock. Rendering the visible feed triggers a receipt batch. The browser refreshes counts from PostgreSQL after acknowledgement. Compose submits a validated draft and displays its delivery status. It suspends polling of the selected feed while retaining the list of channel destinations.
+The [Reader](../libs/frontend/messaging/feature-reader/channel-reader.ts) and [Compose](../libs/frontend/messaging/feature-compose/admin-composer.ts) features share one [messaging facade](../libs/frontend/messaging/domain/application/messaging.facade.ts). It exposes read-only signals and actions for opening a channel, acknowledging shown messages and publishing. The [store](../libs/frontend/messaging/domain/+state/reader.store.ts) owns the channel and feed snapshots, four-second polling, cancellation, retry and the server-calibrated expiry clock. The [HTTP adapter](../libs/frontend/messaging/domain/infrastructure/messaging-api.ts) sends requests and translates delivery failures into statuses the form can display.
 
-The shell and UI controls in `libs/frontend` are ported from Twig. The local component API uses the Ui class prefix, ui selectors and ui CSS properties. The shell requires the host to provide its brand. They accept data and emit interaction events without importing the API or messaging store. Screen-specific UI in `apps/web` combines these components. Wire types and shared limits live in `libs/shared/contracts.ts`. Reader models and API responses never import a database client, and the server never imports Angular.
+Mounting Reader activates feed polling. A rendered feed triggers read receipts when its tab is visible and the feed is shown. Switching to Compose stops feed polling while the channel list keeps refreshing. The facade retains the channel and mobile pane across navigation. The form draft belongs to Compose and resets when its screen is closed.
 
-## Scope
+Messaging-specific image controls live in `libs/frontend/messaging/ui`. The workspace shell projects the current route into the layout and restores content focus on navigation. Layout, appearance, shared UI and the UI kit are separate libraries and have no dependency on messaging.
 
-The application binds to loopback and uses one sample reader identity. The composer is an operator tool for the local demo. The supplied SQL and schema stay unchanged. See [API](API.md), [business requirements](BUSINESS-REQUIREMENTS.md) and [implementation notes](../NOTES.md).
+## Server
+
+The [messaging module](../libs/backend/messaging/messaging.module.ts) supplies the REST controller with two application services and wires their ports to PostgreSQL and Sharp.
+
+- **Publish.** The controller parses the channel ID. [PublishMessage](../libs/backend/messaging/application/publish-message.ts) applies the [domain policy](../libs/backend/messaging/domain/message-policy.ts) for message type, content and lifetime. For images it asks the decoder to verify that the bytes match the declared format. The writer inserts the message for an existing channel and PostgreSQL calculates its expiry. The controller maps the outcome to 201, 400 or 404.
+- **Read.** [ReaderInbox](../libs/backend/messaging/application/reader-inbox.ts) supplies channel and feed snapshots and validates receipt batches. The [PostgreSQL adapter](../libs/backend/messaging/infrastructure/postgres-messages.ts) calculates unread counts, orders messages by creation time and ID, and writes receipts only for requested active messages in the selected channel. The composite primary key keeps retries idempotent.
+
+Application services depend on repository and decoder interfaces. Neither the domain policy nor the application services import Nest, PostgreSQL or Sharp. The [dependency test](../tests/architecture.test.mjs) checks the boundary alongside the browser and API acceptance suite.
+
+The local demo uses one reader identity. The supplied SQL is the source of the schema and seed data. See the [API reference](API.md), [business requirements](BUSINESS-REQUIREMENTS.md) and [implementation notes](../NOTES.md).

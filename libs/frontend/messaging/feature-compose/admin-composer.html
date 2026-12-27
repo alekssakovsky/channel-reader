@@ -10,7 +10,7 @@
           [attr.aria-invalid]="channelErrorText ? true : null"
           [attr.aria-describedby]="channelErrorText ? 'channel-error' : null"
         >
-          @for (channel of channels(); track channel.id) {
+          @for (channel of messaging.channels(); track channel.id) {
             <option [value]="channel.id">{{ channel.name }}</option>
           }
         </select>
@@ -18,11 +18,11 @@
       <div class="feedback channel-feedback">
         @if (channelErrorText) {
           <p id="channel-error" role="alert">{{ channelErrorText }}</p>
-        } @else if (channelError()) {
+        } @else if (messaging.channelError()) {
           <p role="status">Channel updates unavailable. Retrying...</p>
-        } @else if (channelsLoading()) {
+        } @else if (messaging.loadingChannels()) {
           <p role="status">Loading channels...</p>
-        } @else if (!channels().length) {
+        } @else if (!messaging.channels().length) {
           <p role="status">No channels available.</p>
         }
       </div>
@@ -80,7 +80,7 @@
       [size]="UiButtonSize.Large"
       [fullWidth]="false"
       [loading]="composeForm().submitting()"
-      [disabled]="!channels().length || (!composeForm.image().hidden() && !composeForm.image().value())"
+      [disabled]="!messaging.channels().length || (!composeForm.image().hidden() && !composeForm.image().value())"
     >
       Send message
     </ui-button>

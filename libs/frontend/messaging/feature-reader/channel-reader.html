@@ -1,0 +1,95 @@
+<div class="reader" [class.show-feed]="messaging.showingFeed()">
+  <ui-card class="channel-list" [padding]="UiCardPadding.None">
+    <nav aria-label="Channels">
+      <header class="list-head"><h2>Channels</h2></header>
+      @if (messaging.channelError()) {
+        <p class="notice" role="status">
+          Channel updates unavailable. Retrying…
+        </p>
+      }
+      @if (messaging.loadingChannels() && !messaging.channelError()) {
+        <p role="status">Loading channels…</p>
+      }
+      @for (c of messaging.rows(); track c.id) {
+        <ui-action-row
+          class="channel"
+          [title]="c.name"
+          [icon]="UiIconName.Hash"
+          [trailingIcon]="null"
+          [current]="messaging.selected() === c.id"
+          (activated)="messaging.openChannel(c.id)"
+          [subtitle]="
+            c.latest
+              ? c.latest.type === MessageType.Image
+                ? 'Image'
+                : c.latest.content.trim() || 'Empty message'
+              : c.unread === null
+                ? 'Awaiting update'
+                : 'No active messages'
+          "
+        >
+          @if (c.unread) {
+            <ui-badge
+              trailing
+              [tone]="UiBadgeTone.Primary"
+              [variant]="UiBadgeVariant.Pill"
+              [label]="c.unread.toString()"
+              [attr.aria-label]="c.unread + ' unread'"
+            />
+          }
+        </ui-action-row>
+      } @empty {
+        @if (!messaging.loadingChannels()) {
+          <p>No channels available.</p>
+        }
+      }
+    </nav>
+  </ui-card>
+  @if (messaging.activeChannel(); as channel) {
+    <section class="feed" aria-label="Channel messages">
+      <ui-card [padding]="UiCardPadding.None">
+        <header class="feed-head">
+          <ui-button
+            class="back"
+            [size]="UiButtonSize.Compact"
+            [variant]="UiButtonVariant.Secondary"
+            [fullWidth]="false"
+            (click)="messaging.showChannelList()"
+          >
+            ← Channels
+          </ui-button>
+          <h2>{{ channel.name }}</h2>
+        </header>
+        @if (messaging.messageError()) {
+          <p class="notice" role="status">
+            Message updates unavailable. Retrying…
+          </p>
+        }
+        @if (messaging.visibleMessages(); as messages) {
+          <div class="stream">
+            @for (m of messages; track m.id) {
+              <article>
+                <ui-message-bubble>
+                  <time [attr.datetime]="m.createdAt">
+                    {{ m.createdAt | date: "MMM d, HH:mm" }}
+                  </time>
+                  @if (m.type === MessageType.Image) {
+                    <reader-image [source]="m.content" />
+                  } @else {
+                    <p>{{ m.content }}</p>
+                  }
+                </ui-message-bubble>
+              </article>
+            } @empty {
+              <p class="empty" role="status">
+                No active messages in this channel.
+              </p>
+            }
+          </div>
+        } @else if (!messaging.messageError()) {
+          <p class="empty" role="status">Loading messages…</p>
+        }
+      </ui-card>
+    </section>
+  }
+</div>

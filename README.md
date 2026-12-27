@@ -2,6 +2,8 @@
 
 A channel inbox built with Angular, NestJS and PostgreSQL. The browser uses sample user 1. Opening a channel records the active messages displayed in its feed as read for sample user 1. New messages displayed by polling are marked too. The badge refreshes from the server after the write succeeds. The channel list API includes the complete latest active message. The sidebar displays a short preview, including an explicit label for empty text.
 
+The [architecture guide](docs/ARCHITECTURE.md) traces a message from the Angular features through the API to PostgreSQL and maps each step to its library.
+
 ## Run locally
 
 Requires Node.js 24.15 or later in the 24.x line, npm and Docker Compose. From the repository root:

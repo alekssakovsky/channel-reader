@@ -15,8 +15,8 @@ import {
   UiButtonVariant,
   UiIcon,
   UiIconName,
-} from '../../libs/frontend/ui-kit';
-import { maxImageBytes } from '../../libs/shared/contracts';
+} from '../../../ui-kit';
+import { maxImageBytes } from '../../../../shared/contracts';
 
 export interface SelectedImage {
   name: string;

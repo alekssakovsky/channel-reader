@@ -3,12 +3,9 @@ import {
   Component,
   effect,
   inject,
-  input,
   signal,
-  type InputSignal,
   type WritableSignal,
 } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   FormField,
   FormRoot,
@@ -25,16 +22,15 @@ import {
   type TreeValidationResult,
   type ValidationResult,
 } from '@angular/forms/signals';
-import { firstValueFrom } from 'rxjs';
-import { UiButton, UiButtonSize, UiInput } from '../../libs/frontend/ui-kit';
+import { UiButton, UiButtonSize, UiInput } from '../../ui-kit';
 import {
   MessageType,
   maxTextLength,
   maxTtlMinutes,
   type Channel,
-} from '../../libs/shared/contracts';
-import { ImagePicker, type SelectedImage } from './image-picker';
-import { MessagingApi } from './messaging-api';
+} from '../../../shared/contracts';
+import { ImagePicker, type SelectedImage } from '../ui/image-picker/image-picker';
+import { DeliveryStatus, MessagingFacade } from '../domain';
 
 interface ComposeDraft {
   channelId: string;
@@ -52,14 +48,11 @@ interface ComposeDraft {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminComposer {
-  readonly channels: InputSignal<Channel[]> = input.required<Channel[]>();
-  readonly channelError: InputSignal<boolean> = input(false);
-  readonly channelsLoading: InputSignal<boolean> = input(false);
+  protected readonly messaging: MessagingFacade = inject(MessagingFacade);
   protected readonly MessageType: typeof MessageType = MessageType;
   protected readonly UiButtonSize: typeof UiButtonSize = UiButtonSize;
   protected readonly sent: WritableSignal<string> = signal('');
   protected readonly sendError: WritableSignal<string> = signal('');
-  private readonly api: MessagingApi = inject(MessagingApi);
   private readonly draft: WritableSignal<ComposeDraft> = signal<ComposeDraft>({
     channelId: '',
     type: MessageType.Text,
@@ -106,7 +99,7 @@ export class AdminComposer {
   constructor() {
     // Preserve the operator's selection when polling replaces the options.
     effect((): void => {
-      const channels = this.channels();
+      const channels = this.messaging.channels();
       this.draft.update((draft: ComposeDraft): ComposeDraft => {
         if (channels.some((channel: Channel): boolean => String(channel.id) === draft.channelId)) return draft;
         const channelId = String(channels[0]?.id ?? '');
@@ -127,7 +120,7 @@ export class AdminComposer {
   private async publish(submittedForm: FieldTree<ComposeDraft>): Promise<TreeValidationResult> {
     this.clearFeedback();
     const draft = submittedForm().value();
-    const channel = this.channels().find(
+    const channel = this.messaging.channels().find(
       (item: Channel): boolean => String(item.id) === draft.channelId,
     );
     if (!channel || draft.ttlMinutes === null) {
@@ -135,15 +128,13 @@ export class AdminComposer {
     }
 
     const content = draft.type === MessageType.Image ? draft.image?.data ?? '' : draft.text;
-    try {
-      await firstValueFrom(this.api.publish(channel.id, {
-        type: draft.type,
-        content,
-        ttlMinutes: draft.ttlMinutes,
-      }));
-    } catch (error) {
-      const rejected = error instanceof HttpErrorResponse && error.status >= 400 && error.status < 500;
-      this.sendError.set(rejected
+    const status = await this.messaging.publish(channel.id, {
+      type: draft.type,
+      content,
+      ttlMinutes: draft.ttlMinutes,
+    });
+    if (status !== DeliveryStatus.Sent) {
+      this.sendError.set(status === DeliveryStatus.Rejected
         ? 'The server rejected this message. Check the channel, content and lifetime.'
         : 'Send could not be confirmed. Check the channel before retrying.');
       return;

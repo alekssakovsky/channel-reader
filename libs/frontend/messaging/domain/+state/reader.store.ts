@@ -1,20 +1,20 @@
-import { MessagingApi } from './messaging-api';
+import { MessagingApi } from '../infrastructure/messaging-api';
 import { computed, DestroyRef, effect, inject, Injectable, signal, type EffectCleanupRegisterFn, type Signal, type WritableSignal } from '@angular/core';
 import { catchError, EMPTY, exhaustMap, merge, type Observable, Subject, switchMap, tap, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { readBatchLimit, type Channel, type Message, type Snapshot } from '../../libs/shared/contracts';
+import { readBatchLimit, type Channel, type Message, type Snapshot } from '../../../../shared/contracts';
 
 interface ChannelFeed {
   channel: number;
   items: Message[];
 }
 
-type ChannelRow = Omit<Channel, 'unread'> & { unread: number | null };
+export type ChannelRow = Omit<Channel, 'unread'> & { unread: number | null };
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ReaderStore {
   private readonly api: MessagingApi = inject(MessagingApi);
-  readonly readerOpen: WritableSignal<boolean> = signal(true);
+  private readonly readerOpen: WritableSignal<boolean> = signal(false);
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
   private readonly refreshChannels: Subject<void> = new Subject<void>();
   private readonly saving: Set<number> = new Set<number>();
@@ -82,6 +82,10 @@ export class ReaderStore {
       document.addEventListener('visibilitychange', tick);
       onCleanup((): void => { clearTimeout(handle); document.removeEventListener('visibilitychange', tick); });
     });
+  }
+
+  setReaderOpen(open: boolean): void {
+    this.readerOpen.set(open);
   }
 
   select(channel: number | null): void {

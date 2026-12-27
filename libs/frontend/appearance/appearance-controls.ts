@@ -13,7 +13,7 @@ import {
   UiIconButtonColor,
   UiIconButtonSize,
   UiIconName,
-} from '../../libs/frontend/ui-kit';
+} from '../ui-kit';
 
 const themes = ['system', 'light', 'dark'] as const;
 const accents = ['blue', 'green', 'purple'] as const;
