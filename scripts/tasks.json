@@ -78,5 +78,15 @@
     "labels": [
       "architecture"
     ]
+  },
+  {
+    "id": "CR-9",
+    "title": "Управлять подписками на события браузера через Angular",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "frontend"
+    ]
   }
 ]

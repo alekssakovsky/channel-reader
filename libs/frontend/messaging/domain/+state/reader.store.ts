@@ -1,6 +1,6 @@
 import { MessagingApi } from '../infrastructure/messaging-api';
-import { computed, DestroyRef, effect, inject, Injectable, signal, type EffectCleanupRegisterFn, type Signal, type WritableSignal } from '@angular/core';
-import { catchError, EMPTY, exhaustMap, merge, type Observable, Subject, switchMap, tap, timer } from 'rxjs';
+import { computed, DestroyRef, DOCUMENT, effect, inject, Injectable, signal, type EffectCleanupRegisterFn, type Signal, type WritableSignal } from '@angular/core';
+import { catchError, EMPTY, exhaustMap, fromEvent, merge, type Observable, Subject, switchMap, tap, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { readBatchLimit, type Channel, type Message, type Snapshot } from '@channel-reader/contracts';
 
@@ -48,6 +48,8 @@ export class ReaderStore {
   }));
 
   constructor() {
+    fromEvent(inject(DOCUMENT), 'visibilitychange').pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((): void => this.updateClock());
     effect((onCleanup: EffectCleanupRegisterFn): void => {
       const sub = merge(timer(0, 4000), this.refreshChannels).pipe(
         switchMap((): Observable<Snapshot<Channel>> => this.request(this.api.channels(), this.channelErrorState, (items: Channel[]): void => {
@@ -76,11 +78,9 @@ export class ReaderStore {
         const at = Date.parse(expiry);
         if (at > now && at < next) next = at;
       }
-      const tick = this.updateClock.bind(this);
-      const handle = Number.isFinite(next) ? setTimeout(tick,
+      const handle = Number.isFinite(next) ? setTimeout((): void => this.updateClock(),
         Math.min(2147483647, Math.max(1, next - (performance.now() + this.serverOffset)))) : undefined;
-      document.addEventListener('visibilitychange', tick);
-      onCleanup((): void => { clearTimeout(handle); document.removeEventListener('visibilitychange', tick); });
+      onCleanup((): void => clearTimeout(handle));
     });
   }
 

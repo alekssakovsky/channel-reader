@@ -2,7 +2,6 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   inject,
   Injector,
   signal,
@@ -17,6 +16,7 @@ import { WORKSPACE_CONFIG, type WorkspaceConfig, type WorkspaceRoute } from './w
 
 @Component({
   selector: 'app-root',
+  host: { '(window:hashchange)': 'onHashChange()' },
   imports: [UiLayout, UiLayoutActions, AppearanceControls, NgComponentOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './workspace-shell.html',
@@ -27,12 +27,6 @@ export class WorkspaceShell {
   private readonly layout: Signal<UiLayout> = viewChild.required(UiLayout);
   private readonly injector: Injector = inject(Injector);
 
-  constructor() {
-    const listeners = new AbortController();
-    window.addEventListener('hashchange', this.onHashChange.bind(this), { signal: listeners.signal });
-    inject(DestroyRef).onDestroy((): void => listeners.abort());
-  }
-
   protected navigate(id: string): void {
     const route = this.config.routes.find((item: WorkspaceRoute): boolean => item.id === id);
     if (!route) return;
@@ -40,7 +34,7 @@ export class WorkspaceShell {
     window.location.hash = route.id;
   }
 
-  private onHashChange(): void {
+  protected onHashChange(): void {
     this.page.set(this.pageFromLocation());
     afterNextRender((): void => this.layout().resetContent(), { injector: this.injector });
   }

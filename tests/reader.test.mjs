@@ -495,6 +495,47 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await expect.poll(() => receipts(listOnly), {timeout: 9000}).toBe(1);
     } finally { await view.close(); }
   });
+  await t.test('returning to a mobile channel list keeps messages unread before the media query event', async () => {
+    const view = await browser.newPage({ viewport: { width: 681, height: 844 } });
+    try {
+      await view.addInitScript(() => {
+        let hidden = true;
+        Object.defineProperty(document, 'hidden', { get: () => hidden });
+        Object.defineProperty(document, 'visibilityState', { get: () => hidden ? 'hidden' : 'visible' });
+        /** @type {TestWindow} */ (window).setReaderTabHidden = value => {
+          hidden = value;
+          document.dispatchEvent(new Event('visibilitychange'));
+        };
+        // Keep real CSS and MediaQueryList.matches; hold the first change notification
+        // so the test exercises the ordering where visibilitychange arrives first.
+        const matchMedia = window.matchMedia.bind(window);
+        window.matchMedia = query => {
+          const media = matchMedia(query);
+          if (query === '(max-width: 680px)') {
+            media.addEventListener('change', event => event.stopImmediatePropagation(), { once: true });
+          }
+          return media;
+        };
+      });
+      const content = 'Unread while the tab returns to the channel list';
+      const id = await insert(1, content);
+      await view.goto(base + '/#reader');
+      await expect(view.locator('article').getByText(content)).toBeVisible();
+      assert.equal(await receipts(id), 0);
+
+      await view.setViewportSize({ width: 680, height: 844 });
+      const channel = view.getByRole('navigation', { name: 'Channels', exact: true }).getByRole('button', { name: /General/ });
+      await expect(channel).toBeVisible();
+      await expect(view.getByRole('region', { name: 'Channel messages' })).toBeHidden();
+      await view.evaluate(() => /** @type {TestWindow} */ (window).setReaderTabHidden(false));
+      await view.waitForResponse(response => response.url().includes('/channels/1/messages?') && response.ok());
+      assert.equal(await receipts(id), 0);
+
+      await channel.click();
+      await expect(view.locator('article').getByText(content)).toBeVisible();
+      await expect.poll(() => receipts(id)).toBe(1);
+    } finally { await view.close(); }
+  });
   await t.test('message creation validates content and TTL and persists the requested expiry', async () => {
     /** @type {(body: unknown, channel?: number) => Promise<Response>} */
     const post = (body, channel = 4) => fetch(base + '/api/channels/' + channel + '/messages', {
