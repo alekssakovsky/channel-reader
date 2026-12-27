@@ -84,12 +84,6 @@
     overflow-wrap: anywhere;
   }
 }
-.layout__actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-}
 .layout__body {
   grid-area: body;
   display: grid;

@@ -4,12 +4,11 @@ import {
   type Signal,
   ChangeDetectionStrategy,
   Component,
-  contentChild,
   input,
   output,
   viewChild,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { AppearanceControls } from '@channel-reader/appearance';
 import { UiScrollArea } from '@channel-reader/ui-kit';
 import {
   UiBottomNav,
@@ -17,7 +16,6 @@ import {
   UiNavOrientation,
   type UiNavItemData,
 } from '@channel-reader/ui';
-import { UiLayoutActions } from './layout-slots';
 
 export const UiLayoutWidth = {
   Comfortable: 'comfortable',
@@ -31,7 +29,7 @@ let nextLayoutId = 0;
 @Component({
   selector: 'ui-layout',
   imports: [
-    NgTemplateOutlet,
+    AppearanceControls,
     UiScrollArea,
     UiBottomNav,
     UiNavItem,
@@ -54,7 +52,6 @@ export class UiLayout {
   readonly navigationLabel: InputSignal<string> = input('Основная навигация');
   readonly itemSelected: OutputEmitterRef<string> = output<string>();
 
-  protected readonly actions: Signal<UiLayoutActions | undefined> = contentChild(UiLayoutActions);
   protected readonly contentId: string = 'ui-layout-content-' + ++nextLayoutId;
   private readonly contentArea: Signal<UiScrollArea> =
     viewChild.required<UiScrollArea>('contentArea');

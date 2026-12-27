@@ -6,6 +6,5 @@
   [activeItem]="page()?.routeConfig?.path?.split('/')?.[0] ?? ''"
   (itemSelected)="navigate($event)"
 >
-  <ng-template uiLayoutActions><reader-appearance-controls /></ng-template>
   <router-outlet />
 </ui-layout>

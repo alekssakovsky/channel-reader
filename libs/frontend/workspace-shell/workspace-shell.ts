@@ -2,21 +2,20 @@ import { afterNextRender, ChangeDetectionStrategy, Component, inject, Injector, 
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, type ActivatedRouteSnapshot, NavigationEnd, type Route, Router, RouterOutlet } from '@angular/router';
 import { filter, map, tap } from 'rxjs';
-import { AppearanceControls } from '@channel-reader/appearance';
-import { UiLayout, UiLayoutActions, type UiLayoutItem } from '@channel-reader/layout';
+import { UiLayout, type UiLayoutItem } from '@channel-reader/layout';
 
 @Component({
-  selector: 'app-workspace-shell',
+  selector: 'app-root',
   styleUrl: './workspace-shell.scss',
-  imports: [UiLayout, UiLayoutActions, AppearanceControls, RouterOutlet],
+  imports: [UiLayout, RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './workspace-shell.html',
 })
 export class WorkspaceShell {
   private readonly router: Router = inject(Router);
   private readonly route: ActivatedRoute = inject(ActivatedRoute);
-  protected readonly brand: string = this.route.snapshot.data['brand'];
-  protected readonly items: readonly UiLayoutItem[] = (this.route.routeConfig?.children ?? []).flatMap(
+  protected readonly brand: string = 'Channel reader';
+  protected readonly items: readonly UiLayoutItem[] = this.router.config.flatMap(
     (route: Route): UiLayoutItem[] => route.path && typeof route.title === 'string' && route.data?.['navIcon']
       ? [{ id: route.path, label: route.title, icon: route.data['navIcon'] }]
       : [],

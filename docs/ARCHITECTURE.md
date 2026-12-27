@@ -18,7 +18,7 @@ The [Reader](../libs/frontend/messaging/feature-reader/channel-reader.ts) and [C
 
 Opening a channel by ID activates feed polling. A desktop visit to /reader replaces that history entry with the selected channel URL once the channel list is available. The mobile list keeps /reader. A rendered feed triggers read receipts when its tab is visible and the feed is shown. Leaving a channel stops feed polling while the channel list keeps refreshing. The route parameter selects the channel and opens its mobile feed. A history transition restores the corresponding list or feed. The form draft belongs to Compose and resets when its screen is closed.
 
-Messaging-specific image controls live in `libs/frontend/messaging/ui`. The workspace shell renders the active component with RouterOutlet and restores content focus on navigation. Layout, appearance, shared UI and the UI kit are separate libraries and have no dependency on messaging.
+Messaging-specific image controls live in `libs/frontend/messaging/ui`. Angular bootstraps the workspace shell directly. Its single RouterOutlet renders the active screen inside the shared layout. The layout header renders the appearance controls directly. The shell reads the menu from the top-level routes and restores content focus on navigation. Layout, appearance, shared UI and the UI kit are separate libraries and have no dependency on messaging.
 
 Direct requests for browser pages receive the Angular document. A missing page or channel receives it with HTTP 404. API and missing asset requests keep their server responses.
 

@@ -1007,6 +1007,25 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
     } finally { await view.close(); }
   });
 
+  await t.test('all screens share the root shell and one outlet inside main', async () => {
+    const view = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await view.goto(base + '/unknown');
+      const header = await view.getByRole('banner').elementHandle();
+      const controls = await view.locator('header > reader-appearance-controls').elementHandle();
+      const nav = view.getByRole('navigation', { name: 'Application navigation' });
+      const outlet = view.locator('app-root main router-outlet');
+      for (const title of ['Page not found', 'Compose', 'Reader']) {
+        if (title !== 'Page not found') await nav.getByRole('button', { name: title, exact: true }).click();
+        await expect(view.locator('h1')).toHaveText(title);
+        await expect(view.locator('router-outlet')).toHaveCount(1);
+        await expect(outlet).toHaveCount(1);
+        assert(await header.evaluate(element => element.isConnected));
+        assert(await controls.evaluate(element => element.isConnected));
+      }
+    } finally { await view.close(); }
+  });
+
   await t.test('a delayed channel feed fades in once and respects reduced motion', async () => {
     for (const reducedMotion of ['no-preference', 'reduce']) {
       const view = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion });

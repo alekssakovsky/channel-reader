@@ -129,5 +129,15 @@
     "labels": [
       "frontend"
     ]
+  },
+  {
+    "id": "CR-14",
+    "title": "Оставить один router-outlet и вывести переключатели оформления прямо в шапке",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "frontend"
+    ]
   }
 ]
