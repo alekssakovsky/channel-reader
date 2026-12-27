@@ -68,30 +68,32 @@
               Message updates unavailable. Retrying…
             </p>
           }
-          @if (messaging.visibleMessages(); as messages) {
-            <div class="stream">
-              @for (m of messages; track m.id) {
-                <article>
-                  <ui-message-bubble>
-                    <time [attr.datetime]="m.createdAt">
-                      {{ m.createdAt | date: "MMM d, HH:mm" }}
-                    </time>
-                    @if (m.type === MessageType.Image) {
-                      <reader-image [source]="m.content" />
-                    } @else {
-                      <p>{{ m.content }}</p>
-                    }
-                  </ui-message-bubble>
-                </article>
-              } @empty {
-                <p class="empty" role="status">
-                  No active messages in this channel.
-                </p>
-              }
-            </div>
-          } @else if (!messaging.messageError()) {
-            <p class="empty" role="status">Loading messages…</p>
-          }
+          <div class="feed-content">
+            @if (messaging.visibleMessages(); as messages) {
+              <div class="stream" animate.enter="feed-enter">
+                @for (m of messages; track m.id) {
+                  <article>
+                    <ui-message-bubble>
+                      <time [attr.datetime]="m.createdAt">
+                        {{ m.createdAt | date: "MMM d, HH:mm" }}
+                      </time>
+                      @if (m.type === MessageType.Image) {
+                        <reader-image [source]="m.content" />
+                      } @else {
+                        <p>{{ m.content }}</p>
+                      }
+                    </ui-message-bubble>
+                  </article>
+                } @empty {
+                  <p class="empty" role="status">
+                    No active messages in this channel.
+                  </p>
+                }
+              </div>
+            } @else if (!messaging.messageError()) {
+              <p class="empty" role="status" animate.leave="loading-leave">Loading messages…</p>
+            }
+          </div>
         </ui-card>
       </section>
     }

@@ -1007,6 +1007,42 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
     } finally { await view.close(); }
   });
 
+  await t.test('a delayed channel feed fades in once and respects reduced motion', async () => {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const view = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion });
+      const response = Promise.withResolvers();
+      try {
+        await view.addInitScript(() => {
+          document.addEventListener('animationstart', event => {
+            if (!(event.target instanceof HTMLElement)) return;
+            if (event.target.matches('.feed-enter, .loading-leave')) {
+              document.documentElement.dataset.feedAnimations =
+                (document.documentElement.dataset.feedAnimations ?? '') + (event.target.matches('.stream') ? 'enter ' : 'leave ');
+            }
+          });
+        });
+        await view.route('**/channels/3/messages?*', async route => {
+          await response.promise;
+          await route.continue();
+        }, { times: 1 });
+        await view.goto(base + '/reader/3');
+        const loading = view.getByText('Loading messages…', { exact: true });
+        await expect(loading).toBeVisible();
+        response.resolve();
+        await expect(view.locator('.stream article').first()).toBeVisible();
+        await expect(loading).toHaveCount(0);
+        const animations = () => view.evaluate(() => (document.documentElement.dataset.feedAnimations ?? '').trim().split(/\s+/).filter(Boolean).sort());
+        const expected = reducedMotion === 'reduce' ? [] : ['enter', 'leave'];
+        await expect.poll(animations).toEqual(expected);
+        await view.waitForResponse(r => r.url().includes('/channels/3/messages?') && r.ok());
+        assert.deepEqual(await animations(), expected);
+      } finally {
+        response.resolve();
+        await view.close();
+      }
+    }
+  });
+
   await t.test('Back to Reader restores the active desktop channel URL without an extra history entry', async () => {
     const view = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     try {

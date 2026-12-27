@@ -119,5 +119,15 @@
     "labels": [
       "frontend"
     ]
+  },
+  {
+    "id": "CR-13",
+    "title": "Добавить плавные переходы между страницами и при загрузке сообщений",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "frontend"
+    ]
   }
 ]

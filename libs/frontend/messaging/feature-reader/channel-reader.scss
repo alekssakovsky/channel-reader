@@ -104,3 +104,33 @@
     }
   }
 }
+
+.feed-content {
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .feed-enter {
+    animation: feed-appear var(--ui-motion-normal) var(--ui-motion-ease);
+  }
+
+  .loading-leave {
+    pointer-events: none;
+    animation: feed-appear var(--ui-motion-fast) ease-in reverse both;
+  }
+}
+
+@keyframes feed-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
