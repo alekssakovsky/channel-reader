@@ -38,5 +38,15 @@
     "labels": [
       "frontend"
     ]
+  },
+  {
+    "id": "CR-5",
+    "title": "Сохранить положение полей и кнопок при показе сообщений в админке",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "bug"
+    ]
   }
 ]

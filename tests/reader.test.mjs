@@ -703,6 +703,70 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
     }
   });
 
+  await t.test('Compose keeps controls in place through validation, failed delivery and successful resets', async () => {
+    const [sample] = await db`select content from messages where id=10`;
+    const png = Buffer.from(sample.content.split(',')[1], 'base64');
+    for (const width of [320, 390, 1280]) {
+      const view = await browser.newPage({viewport: {width, height: 844}});
+      try {
+        const form = view.locator('form');
+        const type = form.getByRole('combobox', {name:'Message type'});
+        const send = form.getByRole('button', {name:'Send message'});
+        const message = form.getByRole('textbox');
+        const lifetime = form.getByRole('spinbutton');
+        // Measure in form coordinates so keyboard focus may scroll an off-screen field into view.
+        /** @returns {Promise<number[][]>} */
+        const positions = () => form.evaluate(element => {
+          const origin = element.getBoundingClientRect();
+          return [...element.querySelectorAll('select, textarea, input[type=number], button')].map(control => {
+            const box = control.getBoundingClientRect();
+            return [box.x - origin.x, box.y - origin.y, box.width, box.height];
+          });
+        });
+
+        await view.goto(base + '/#admin');
+        await expect(send).toBeEnabled();
+        await view.evaluate(() => document.fonts.ready);
+        const textPositions = await positions();
+        await message.fill('   ');
+        await lifetime.fill('');
+        await send.click();
+        await expect(form.getByRole('alert')).toHaveCount(2);
+        assert.deepEqual(await positions(), textPositions, 'validation at ' + width);
+        await message.fill('Testing feedback positions');
+        await lifetime.fill('10');
+        await view.route('**/api/channels/1/messages', route => route.fulfill({status:503, body:''}), {times:1});
+        await send.click();
+        await expect(form.getByRole('alert')).toContainText('confirmed');
+        assert.deepEqual(await positions(), textPositions, 'failed send at ' + width);
+        await send.click();
+        await expect(form.getByRole('status')).toHaveText('Message sent to General.');
+        assert.deepEqual(await positions(), textPositions, 'successful send at ' + width);
+
+        await type.selectOption('image');
+        const imagePositions = await positions();
+        const file = form.locator('input[type=file]');
+        await file.setInputFiles({name:'invalid.txt', mimeType:'text/plain', buffer:Buffer.from('invalid')});
+        await expect(form.getByRole('alert')).toContainText('PNG');
+        assert.deepEqual(await positions(), imagePositions, 'rejected image at ' + width);
+        await file.setInputFiles({name:'long-report-'.repeat(8) + '.png', mimeType:'image/png', buffer:png});
+        await expect(form.getByRole('button', {name:'Replace image'})).toBeVisible();
+        assert.deepEqual(await positions(), imagePositions, 'selected image at ' + width);
+        const filename = form.locator('summary');
+        await filename.focus();
+        await filename.press('Enter');
+        await expect(form.locator('details[open] p')).toContainText('long-report-'.repeat(8) + '.png');
+        assert.deepEqual(await positions(), imagePositions, 'expanded filename at ' + width);
+        await filename.press('Enter');
+        await send.click();
+        await expect(form.getByRole('status')).toHaveText('Message sent to General.');
+        assert.deepEqual(await positions(), imagePositions, 'image reset at ' + width);
+      } finally {
+        await view.close();
+      }
+    }
+  });
+
   await t.test('Send message keeps 24px between each edge and its label at both viewport widths', async () => {
     const view = await browser.newPage({deviceScaleFactor: 2});
     try {

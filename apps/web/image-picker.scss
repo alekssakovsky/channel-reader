@@ -1,46 +1,91 @@
 :host {
   display: block;
   min-width: 0;
+  container-type: inline-size;
 }
+
 .field {
   display: grid;
   gap: 8px;
 }
+
 #image-label {
   font-weight: 600;
 }
+
 .attachment {
-  display: flex;
-  flex-wrap: wrap;
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-areas:
+    'preview action'
+    'preview filename';
   align-items: center;
-  gap: 10px 12px;
-}
-.attachment.has-image {
+  gap: 4px 12px;
   padding: 12px;
   border: 1px solid var(--ui-border-default);
   border-radius: 12px;
+
+  ui-button {
+    grid-area: action;
+    inline-size: min(100%, 9.5rem);
+  }
 }
-.attachment img {
+
+.thumbnail {
+  grid-area: preview;
   width: 52px;
   height: 52px;
   object-fit: contain;
   border-radius: 6px;
   background: var(--ui-bg-card);
 }
-.filename {
-  flex: 1 1 8rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: 14px;
-}
-.pick-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-small {
+
+.placeholder {
+  display: grid;
+  place-items: center;
   color: var(--ui-text-secondary);
 }
+
+.filename {
+  grid-area: filename;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+}
+
+.full-filename {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 8px;
+  background: var(--ui-bg-primary);
+  overflow-wrap: anywhere;
+}
+
+#image-hint {
+  min-block-size: 1lh;
+  color: var(--ui-text-secondary);
+  line-height: 1.4;
+}
+
 [role='alert'] {
   color: var(--ui-alert-text);
+}
+
+@container (max-width: 25rem) {
+  #image-hint {
+    min-block-size: 2lh;
+  }
 }

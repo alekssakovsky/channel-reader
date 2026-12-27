@@ -1,30 +1,33 @@
 <form [formRoot]="composeForm" (input)="clearFeedback()">
-  @if (channelError()) {
-    <p role="status">Channel updates unavailable. Retrying...</p>
-  } @else if (channelsLoading()) {
-    <p role="status">Loading channels...</p>
-  } @else if (!channels().length) {
-    <p role="status">No channels available.</p>
-  }
   <fieldset [disabled]="composeForm().submitting()">
     @let channelErrorText = visibleError(composeForm.channelId());
-    <label>
-      Channel
-      <select
-        uiInput
-        [formField]="composeForm.channelId"
-        [attr.aria-invalid]="channelErrorText ? true : null"
-        [attr.aria-describedby]="channelErrorText ? 'channel-error' : null"
-      >
-        @for (channel of channels(); track channel.id) {
-          <option [value]="channel.id">{{ channel.name }}</option>
+    <div class="field">
+      <label>
+        Channel
+        <select
+          uiInput
+          [formField]="composeForm.channelId"
+          [attr.aria-invalid]="channelErrorText ? true : null"
+          [attr.aria-describedby]="channelErrorText ? 'channel-error' : null"
+        >
+          @for (channel of channels(); track channel.id) {
+            <option [value]="channel.id">{{ channel.name }}</option>
+          }
+        </select>
+      </label>
+      <div class="feedback channel-feedback">
+        @if (channelErrorText) {
+          <p id="channel-error" role="alert">{{ channelErrorText }}</p>
+        } @else if (channelError()) {
+          <p role="status">Channel updates unavailable. Retrying...</p>
+        } @else if (channelsLoading()) {
+          <p role="status">Loading channels...</p>
+        } @else if (!channels().length) {
+          <p role="status">No channels available.</p>
         }
-      </select>
-    </label>
-    @if (channelErrorText) {
-      <p id="channel-error" role="alert">{{ channelErrorText }}</p>
-    }
-    <label>
+      </div>
+    </div>
+    <label class="message-type">
       Message type
       <select uiInput [formField]="composeForm.type">
         <option [value]="MessageType.Text">Text</option>
@@ -33,46 +36,45 @@
     </label>
     @if (!composeForm.text().hidden()) {
       @let textError = visibleError(composeForm.text());
-      <label>
-        Message
-        <textarea
-          uiInput
-          rows="5"
-          [formField]="composeForm.text"
-          [attr.aria-invalid]="textError ? true : null"
-          [attr.aria-describedby]="textError ? 'message-error' : null"
-        ></textarea>
-      </label>
-      @if (textError) {
-        <p id="message-error" role="alert">{{ textError }}</p>
-      }
+      <div class="field">
+        <label>
+          Message
+          <textarea
+            uiInput
+            rows="5"
+            [formField]="composeForm.text"
+            [attr.aria-invalid]="textError ? true : null"
+            [attr.aria-describedby]="textError ? 'message-error' : null"
+          ></textarea>
+        </label>
+        <div class="feedback message-feedback">
+          @if (textError) {
+            <p id="message-error" role="alert">{{ textError }}</p>
+          }
+        </div>
+      </div>
     } @else {
       <reader-image-picker [formField]="composeForm.image" />
     }
     @let lifetimeError = visibleError(composeForm.ttlMinutes());
-    <label>
-      Expires after (minutes)
-      <input
-        uiInput
-        type="number"
-        step="1"
-        [formField]="composeForm.ttlMinutes"
-        [attr.aria-invalid]="lifetimeError ? true : null"
-        [attr.aria-describedby]="lifetimeError ? 'lifetime-error' : null"
-      />
-    </label>
-    @if (lifetimeError) {
-      <p id="lifetime-error" role="alert">{{ lifetimeError }}</p>
-    }
-    @if (visibleError(composeForm()); as error) {
-      <p role="alert">{{ error }}</p>
-    }
-    @if (sendError()) {
-      <p role="alert">{{ sendError() }}</p>
-    }
-    @if (sent()) {
-      <p role="status">{{ sent() }}</p>
-    }
+    <div class="field">
+      <label>
+        Expires after (minutes)
+        <input
+          uiInput
+          type="number"
+          step="1"
+          [formField]="composeForm.ttlMinutes"
+          [attr.aria-invalid]="lifetimeError ? true : null"
+          [attr.aria-describedby]="lifetimeError ? 'lifetime-error' : null"
+        />
+      </label>
+      <div class="feedback">
+        @if (lifetimeError) {
+          <p id="lifetime-error" role="alert">{{ lifetimeError }}</p>
+        }
+      </div>
+    </div>
     <ui-button
       type="submit"
       [size]="UiButtonSize.Large"
@@ -82,5 +84,14 @@
     >
       Send message
     </ui-button>
+    <div class="feedback delivery-feedback">
+      @if (visibleError(composeForm()); as error) {
+        <p role="alert">{{ error }}</p>
+      } @else if (sendError()) {
+        <p role="alert">{{ sendError() }}</p>
+      } @else if (sent()) {
+        <p role="status">{{ sent() }}</p>
+      }
+    </div>
   </fieldset>
 </form>
