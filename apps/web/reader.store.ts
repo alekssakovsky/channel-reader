@@ -76,9 +76,7 @@ export class ReaderStore {
         const at = Date.parse(expiry);
         if (at > now && at < next) next = at;
       }
-      const tick = (): void => {
-        if (Number.isFinite(this.serverOffset)) this.clock.set(Math.floor(performance.now() + this.serverOffset));
-      };
+      const tick = this.updateClock.bind(this);
       const handle = Number.isFinite(next) ? setTimeout(tick,
         Math.min(2147483647, Math.max(1, next - (performance.now() + this.serverOffset)))) : undefined;
       document.addEventListener('visibilitychange', tick);
@@ -110,6 +108,10 @@ export class ReaderStore {
       // The next successful feed poll retries unread messages that are still shown.
       error: (): void => { this.saving.delete(channel); }
     });
+  }
+
+  private updateClock(): void {
+    if (Number.isFinite(this.serverOffset)) this.clock.set(Math.floor(performance.now() + this.serverOffset));
   }
 
   private request<T>(response: Observable<Snapshot<T>>, error: WritableSignal<boolean>,

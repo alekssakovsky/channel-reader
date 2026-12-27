@@ -7,14 +7,19 @@ import { ChannelsController } from './messaging/channels.controller.js';
 import { PostgresMessages } from './messaging/postgres-messages.js';
 
 import { PublishMessage } from './messaging/publish-message.js';
-import { isDecodableImage } from './messaging/image-decoder.js';
+import { SharpImageDecoder } from './messaging/image-decoder.js';
 
 @Module({
   controllers: [ChannelsController],
   providers: [
     PostgresMessages,
-    { provide: PublishMessage, inject: [PostgresMessages],
-      useFactory: (messages: PostgresMessages): PublishMessage => new PublishMessage(messages, isDecodableImage) }
+    SharpImageDecoder,
+    {
+      provide: PublishMessage,
+      inject: [PostgresMessages, SharpImageDecoder],
+      useFactory: (messages: PostgresMessages, images: SharpImageDecoder): PublishMessage =>
+        new PublishMessage(messages, images),
+    },
   ]
 })
 class AppModule {}

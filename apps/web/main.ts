@@ -59,32 +59,38 @@ class Reader {
     this.store.channels()?.find((channel: Channel): boolean => channel.id === this.store.selected())
   );
 
+  private readonly narrowScreen: MediaQueryList = window.matchMedia('(max-width: 680px)');
+  private readonly compact: WritableSignal<boolean> = signal(this.narrowScreen.matches);
+  private readonly pageVisible: WritableSignal<boolean> = signal(!document.hidden);
+
   constructor() {
     effect((): void => this.store.readerOpen.set(this.page() === ReaderPage.Reader));
-    const narrow = window.matchMedia('(max-width: 680px)');
-    const pageVisible = signal(!document.hidden);
-    const compact = signal(narrow.matches);
-    const onVisibilityChange = (): void => pageVisible.set(!document.hidden);
-    const onResize = (): void => compact.set(narrow.matches);
-    const onHashChange = (): void => {
-      this.page.set(this.pageFromLocation());
-      afterNextRender((): void => this.layout().resetContent(), { injector: this.injector });
-    };
-    window.addEventListener('hashchange', onHashChange);
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    narrow.addEventListener('change', onResize);
-    inject(DestroyRef).onDestroy((): void => {
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      narrow.removeEventListener('change', onResize);
-      window.removeEventListener('hashchange', onHashChange);
-    });
+    const listeners = new AbortController();
+    const options: AddEventListenerOptions = { signal: listeners.signal };
+    window.addEventListener('hashchange', this.onHashChange.bind(this), options);
+    document.addEventListener('visibilitychange', this.onVisibilityChange.bind(this), options);
+    this.narrowScreen.addEventListener('change', this.onResize.bind(this), options);
+    inject(DestroyRef).onDestroy((): void => listeners.abort());
     afterRenderEffect((): void => {
-      if (this.page() !== ReaderPage.Reader || !pageVisible() || (compact() && !this.mobileFeed())) return;
+      if (this.page() !== ReaderPage.Reader || !this.pageVisible() || (this.compact() && !this.mobileFeed())) return;
       const channel = this.store.selected();
       const messages = this.store.visible();
       if (channel !== null && messages?.length) this.store.markShown(channel, messages);
     });
   }
+  private onVisibilityChange(): void {
+    this.pageVisible.set(!document.hidden);
+  }
+
+  private onResize(): void {
+    this.compact.set(this.narrowScreen.matches);
+  }
+
+  private onHashChange(): void {
+    this.page.set(this.pageFromLocation());
+    afterNextRender((): void => this.layout().resetContent(), { injector: this.injector });
+  }
+
   private pageFromLocation(): ReaderPage {
     return window.location.hash.slice(1) === ReaderPage.Admin ? ReaderPage.Admin : ReaderPage.Reader;
   }

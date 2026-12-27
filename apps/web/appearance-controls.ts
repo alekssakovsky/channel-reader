@@ -21,21 +21,6 @@ const accents = ['blue', 'green', 'purple'] as const;
 type Theme = (typeof themes)[number];
 type Accent = (typeof accents)[number];
 
-function preference<T extends string>(key: string, choices: readonly T[]): T {
-  try {
-    return (
-      choices.find((value: T): boolean => value === localStorage.getItem(key)) ??
-      choices[0]
-    );
-  } catch {
-    return choices[0];
-  }
-}
-
-function next<T>(choices: readonly T[], current: T): T {
-  return choices[(choices.indexOf(current) + 1) % choices.length];
-}
-
 @Component({
   selector: 'reader-appearance-controls',
   imports: [UiIcon, UiIconButton],
@@ -71,10 +56,10 @@ export class AppearanceControls {
     dark: UiIconName.Moon,
   } as const;
   protected readonly theme: WritableSignal<Theme> = signal(
-    preference('reader.theme', themes),
+    this.readPreference('reader.theme', themes),
   );
   private readonly accent: WritableSignal<Accent> = signal(
-    preference('reader.accent', accents),
+    this.readPreference('reader.accent', accents),
   );
   private readonly root: HTMLElement = inject(DOCUMENT).documentElement;
 
@@ -92,15 +77,28 @@ export class AppearanceControls {
   }
 
   protected get colorLabel(): string {
-    return `Color: ${this.accent()}. Switch to ${next(accents, this.accent())}`;
+    return `Color: ${this.accent()}. Switch to ${this.nextChoice(accents, this.accent())}`;
   }
   protected get themeLabel(): string {
-    return `Theme: ${this.theme()}. Switch to ${next(themes, this.theme())}`;
+    return `Theme: ${this.theme()}. Switch to ${this.nextChoice(themes, this.theme())}`;
   }
   protected cycleAccent(): void {
-    this.accent.update((value: Accent): Accent => next(accents, value));
+    this.accent.update((value: Accent): Accent => this.nextChoice(accents, value));
   }
   protected cycleTheme(): void {
-    this.theme.update((value: Theme): Theme => next(themes, value));
+    this.theme.update((value: Theme): Theme => this.nextChoice(themes, value));
+  }
+
+  private readPreference<T extends string>(key: string, choices: readonly [T, ...T[]]): T {
+    try {
+      const saved = localStorage.getItem(key);
+      return choices.find((value: T): boolean => value === saved) ?? choices[0];
+    } catch {
+      return choices[0];
+    }
+  }
+
+  private nextChoice<T>(choices: readonly [T, ...T[]], current: T): T {
+    return choices[(choices.indexOf(current) + 1) % choices.length];
   }
 }

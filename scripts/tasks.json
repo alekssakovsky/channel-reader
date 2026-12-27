@@ -48,5 +48,15 @@
     "labels": [
       "bug"
     ]
+  },
+  {
+    "id": "CR-6",
+    "title": "Инкапсулировать функции TypeScript в методах владельцев",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "architecture"
+    ]
   }
 ]

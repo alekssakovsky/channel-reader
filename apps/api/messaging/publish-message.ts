@@ -5,6 +5,10 @@ interface MessageWriter {
   createMessage(channelId: number, draft: NewMessage): Promise<CreatedMessage | null>;
 }
 
+export interface ImageDecoder {
+  canDecode(content: string): Promise<boolean>;
+}
+
 export const PublicationStatus = {
   Published: 'published',
   Invalid: 'invalid',
@@ -19,13 +23,13 @@ export type Publication =
 export class PublishMessage {
   constructor(
     private readonly writer: MessageWriter,
-    private readonly canDecode: (content: string) => Promise<boolean>
+    private readonly images: ImageDecoder
   ) {}
 
   async execute(channelId: number, input: unknown): Promise<Publication> {
     const draft = messageDraft.safeParse(input);
     if (!draft.success) return { status: PublicationStatus.Invalid, reason: 'Invalid content or expiry' };
-    if (draft.data.type === MessageType.Image && !await this.canDecode(draft.data.content)) {
+    if (draft.data.type === MessageType.Image && !await this.images.canDecode(draft.data.content)) {
       return { status: PublicationStatus.Invalid, reason: 'Image could not be decoded' };
     }
     const message = await this.writer.createMessage(channelId, draft.data);
