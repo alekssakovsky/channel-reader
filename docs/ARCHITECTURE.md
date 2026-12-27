@@ -6,7 +6,7 @@ Channel Reader has one messaging context. Each message belongs to a channel and 
 
 | Location | Responsibility |
 | --- | --- |
-| [Web bootstrap](../apps/web/main.ts) and [routes](../apps/web/app.routes.ts) | Bootstrap Angular and map `#reader` and `#admin` to feature components. The first route is the default. |
+| [Web bootstrap](../apps/web/main.ts) and [routes](../apps/web/app.routes.ts) | Bootstrap Angular and map `/reader`, `/reader/:id` and `/admin` to feature components with Angular Router. The root redirects to Reader. |
 | [API bootstrap](../apps/api/server.ts) | Start Nest with the messaging module, serve the compiled web app and enable shutdown hooks. |
 | [Shared contracts](../libs/shared/contracts.ts) | HTTP payloads, message kinds and limits used by the browser and server. |
 
@@ -16,9 +16,11 @@ Local TypeScript imports omit file extensions. Libraries use their public names 
 
 The [Reader](../libs/frontend/messaging/feature-reader/channel-reader.ts) and [Compose](../libs/frontend/messaging/feature-compose/admin-composer.ts) features share one [messaging facade](../libs/frontend/messaging/domain/application/messaging.facade.ts). It exposes read-only signals and actions for opening a channel, acknowledging shown messages and publishing. The [store](../libs/frontend/messaging/domain/+state/reader.store.ts) owns the channel and feed snapshots, four-second polling, cancellation, retry and the server-calibrated expiry clock. The [HTTP adapter](../libs/frontend/messaging/domain/infrastructure/messaging-api.ts) sends requests and translates delivery failures into statuses the form can display.
 
-Mounting Reader activates feed polling. A rendered feed triggers read receipts when its tab is visible and the feed is shown. Switching to Compose stops feed polling while the channel list keeps refreshing. The facade retains the channel and mobile pane across navigation. The form draft belongs to Compose and resets when its screen is closed.
+Mounting Reader activates feed polling. A rendered feed triggers read receipts when its tab is visible and the feed is shown. Switching to Compose stops feed polling while the channel list keeps refreshing. The route parameter selects the channel and opens its mobile feed. A history transition restores the corresponding list or feed. The form draft belongs to Compose and resets when its screen is closed.
 
-Messaging-specific image controls live in `libs/frontend/messaging/ui`. The workspace shell projects the current route into the layout and restores content focus on navigation. Layout, appearance, shared UI and the UI kit are separate libraries and have no dependency on messaging.
+Messaging-specific image controls live in `libs/frontend/messaging/ui`. The workspace shell renders the active component with RouterOutlet and restores content focus on navigation. Layout, appearance, shared UI and the UI kit are separate libraries and have no dependency on messaging.
+
+Direct requests for browser pages receive the Angular document. A missing page or channel receives it with HTTP 404. API and missing asset requests keep their server responses.
 
 ## Server
 

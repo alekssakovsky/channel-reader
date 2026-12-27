@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal, type Signal, type WritableSignal } from '@angular/core';
+import { computed, inject, Injectable, type Signal } from '@angular/core';
 import type { Channel, Message, NewMessage } from '@channel-reader/contracts';
 import { ReaderStore, type ChannelRow } from '../+state/reader.store';
 import { MessagingApi } from '../infrastructure/messaging-api';
@@ -8,7 +8,6 @@ import type { DeliveryStatus } from '../model/delivery-status';
 export class MessagingFacade {
   private readonly store: ReaderStore = inject(ReaderStore);
   private readonly api: MessagingApi = inject(MessagingApi);
-  private readonly feedOpened: WritableSignal<boolean> = signal(false);
 
   readonly channels: Signal<Channel[]> = computed((): Channel[] => this.store.channels() ?? []);
   readonly loadingChannels: Signal<boolean> = computed((): boolean => this.store.channels() === null);
@@ -20,19 +19,13 @@ export class MessagingFacade {
   );
   readonly visibleMessages: Signal<Message[] | null> = this.store.visible;
   readonly messageError: Signal<boolean> = this.store.messageError;
-  readonly showingFeed: Signal<boolean> = this.feedOpened.asReadonly();
 
   setReaderOpen(open: boolean): void {
     this.store.setReaderOpen(open);
   }
 
-  openChannel(id: number): void {
-    this.store.select(id);
-    this.feedOpened.set(true);
-  }
-
-  showChannelList(): void {
-    this.feedOpened.set(false);
+  requestChannel(id: number | null | undefined): void {
+    this.store.requestChannel(id);
   }
 
   markShown(): void {

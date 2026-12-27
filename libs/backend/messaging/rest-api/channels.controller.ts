@@ -1,12 +1,10 @@
 import {
   BadRequestException, Body, Controller, Get, Header, HttpCode, NotFoundException, Param, Post, Query,
 } from '@nestjs/common';
-import { z } from 'zod';
+import { positiveId } from '../domain/message-policy';
 import type { Channel, CreatedMessage, Message, Snapshot } from '@channel-reader/contracts';
 import { PublicationStatus, PublishMessage } from '../application/publish-message';
 import { ReaderInbox } from '../application/reader-inbox';
-
-const positiveId = z.string().regex(/^[1-9]\d*$/).transform(Number).pipe(z.int().max(2147483647));
 
 @Controller('api/channels')
 export class ChannelsController {

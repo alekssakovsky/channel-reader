@@ -1,11 +1,11 @@
 <ui-layout
-  [title]="page().label"
-  [brand]="config.brand"
+  [title]="page()?.title ?? brand"
+  [brand]="brand"
   navigationLabel="Application navigation"
-  [items]="config.routes"
-  [activeItem]="page().id"
+  [items]="items"
+  [activeItem]="page()?.routeConfig?.path?.split('/')?.[0] ?? ''"
   (itemSelected)="navigate($event)"
 >
   <ng-template uiLayoutActions><reader-appearance-controls /></ng-template>
-  <ng-container *ngComponentOutlet="page().component" />
+  <router-outlet />
 </ui-layout>

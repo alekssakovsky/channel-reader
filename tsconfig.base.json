@@ -2,6 +2,7 @@
   "compilerOptions": {
     "paths": {
       "@channel-reader/contracts": ["./libs/shared/contracts.ts"],
+      "@channel-reader/backend/web": ["./libs/backend/web/index.ts"],
       "@channel-reader/backend/messaging": ["./libs/backend/messaging/index.ts"],
       "@channel-reader/appearance": ["./libs/frontend/appearance/index.ts"],
       "@channel-reader/layout": ["./libs/frontend/layout/index.ts"],

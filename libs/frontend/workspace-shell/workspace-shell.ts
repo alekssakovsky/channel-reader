@@ -1,46 +1,40 @@
-import {
-  afterNextRender,
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Injector,
-  signal,
-  viewChild,
-  type Signal,
-  type WritableSignal,
-} from '@angular/core';
-import { NgComponentOutlet } from '@angular/common';
+import { afterNextRender, ChangeDetectionStrategy, Component, inject, Injector, viewChild, type Signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, type ActivatedRouteSnapshot, NavigationEnd, type Route, Router, RouterOutlet } from '@angular/router';
+import { filter, map, tap } from 'rxjs';
 import { AppearanceControls } from '@channel-reader/appearance';
-import { UiLayout, UiLayoutActions } from '@channel-reader/layout';
-import { WORKSPACE_CONFIG, type WorkspaceConfig, type WorkspaceRoute } from './workspace-routes';
+import { UiLayout, UiLayoutActions, type UiLayoutItem } from '@channel-reader/layout';
 
 @Component({
-  selector: 'app-root',
-  host: { '(window:hashchange)': 'onHashChange()' },
-  imports: [UiLayout, UiLayoutActions, AppearanceControls, NgComponentOutlet],
+  selector: 'app-workspace-shell',
+  styleUrl: './workspace-shell.scss',
+  imports: [UiLayout, UiLayoutActions, AppearanceControls, RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './workspace-shell.html',
 })
 export class WorkspaceShell {
-  protected readonly config: WorkspaceConfig = inject(WORKSPACE_CONFIG);
-  protected readonly page: WritableSignal<WorkspaceRoute> = signal(this.pageFromLocation());
-  private readonly layout: Signal<UiLayout> = viewChild.required(UiLayout);
+  private readonly router: Router = inject(Router);
+  private readonly route: ActivatedRoute = inject(ActivatedRoute);
+  protected readonly brand: string = this.route.snapshot.data['brand'];
+  protected readonly items: readonly UiLayoutItem[] = (this.route.routeConfig?.children ?? []).flatMap(
+    (route: Route): UiLayoutItem[] => route.path && typeof route.title === 'string' && route.data?.['navIcon']
+      ? [{ id: route.path, label: route.title, icon: route.data['navIcon'] }]
+      : [],
+  );
   private readonly injector: Injector = inject(Injector);
+  private readonly layout: Signal<UiLayout> = viewChild.required(UiLayout);
+  protected readonly page: Signal<ActivatedRouteSnapshot | null> = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      tap((event: NavigationEnd): void => {
+        if (event.id > 1) afterNextRender((): void => this.layout().resetContent(), { injector: this.injector });
+      }),
+      map((): ActivatedRouteSnapshot | null => this.route.firstChild?.snapshot ?? null),
+    ),
+    { initialValue: null },
+  );
 
   protected navigate(id: string): void {
-    const route = this.config.routes.find((item: WorkspaceRoute): boolean => item.id === id);
-    if (!route) return;
-    this.page.set(route);
-    window.location.hash = route.id;
-  }
-
-  protected onHashChange(): void {
-    this.page.set(this.pageFromLocation());
-    afterNextRender((): void => this.layout().resetContent(), { injector: this.injector });
-  }
-
-  private pageFromLocation(): WorkspaceRoute {
-    const id = window.location.hash.slice(1);
-    return this.config.routes.find((route: WorkspaceRoute): boolean => route.id === id) ?? this.config.routes[0];
+    void this.router.navigate(['/', id]);
   }
 }

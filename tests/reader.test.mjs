@@ -250,7 +250,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       assert.equal(await send.evaluate(el=>getComputedStyle(el).backgroundColor), await accentColor());
       await shot('mobile-compose-appearance',view);
       const reopened = await context.newPage();
-      await reopened.goto(base+'/#admin');
+      await reopened.goto(base+'/admin');
       await expect(reopened.getByRole('button',{name:/^Color: green/})).toBeVisible();
       await expect(reopened.getByRole('button',{name:/^Theme: system/})).toBeVisible();
     } finally { await context.close(); }
@@ -519,7 +519,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       });
       const content = 'Unread while the tab returns to the channel list';
       const id = await insert(1, content);
-      await view.goto(base + '/#reader');
+      await view.goto(base + '/reader');
       await expect(view.locator('article').getByText(content)).toBeVisible();
       assert.equal(await receipts(id), 0);
 
@@ -613,7 +613,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       };
 
       await view.route('**/api/channels?*', route => route.fulfill({ status:503, body:'' }), {times:1});
-      await view.goto(base + '/#admin');
+      await view.goto(base + '/admin');
       await expect(view.locator('form').getByRole('status')).toContainText('Channel updates unavailable');
       await expect(submit).toBeDisabled();
       await expect(submit).toBeEnabled({timeout: 7500});
@@ -658,7 +658,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
 
       await nav.getByRole('button',{name:'Reader'}).focus();
       await view.keyboard.press('Enter');
-      await expect(view).toHaveURL(/#reader$/);
+      await expect(view).toHaveURL(/\/reader$/);
       await expect(nav.getByRole('button', {name:'Reader'})).toHaveAttribute('aria-current','page');
       await view.getByRole('navigation',{name:'Channels',exact:true}).getByRole('button',{name:/Random/}).click();
       await expect(view.locator('article').getByText(text.content)).toBeVisible();
@@ -666,11 +666,17 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await expect(publishedImage).toBeVisible();
       await expect.poll(() => publishedImage.evaluate(el => /** @type {HTMLImageElement} */ (el).naturalWidth)).toBe(160);
       await expect.poll(() => receipts(imageId)).toBe(1);
+      await expect(view).toHaveURL(/\/reader\/5$/);
       await view.goBack();
-      await expect(view).toHaveURL(/#admin$/);
+      await expect(view).toHaveURL(/\/reader$/);
+      await expect(view.getByRole('navigation', {name:'Channels',exact:true})).toBeVisible();
+      await view.goBack();
+      await expect(view).toHaveURL(/\/admin$/);
       await expect(submit).toBeVisible();
       await view.goForward();
-      await expect(view).toHaveURL(/#reader$/);
+      await expect(view).toHaveURL(/\/reader$/);
+      await view.goForward();
+      await expect(view).toHaveURL(/\/reader\/5$/);
       await expect(view.getByRole('region', {name:'Channel messages'}).getByRole('heading', {name:'Random'})).toBeVisible();
       await expect(view.getByRole('navigation', {name:'Channels',exact:true})).toBeHidden();
     } finally { await view.close(); }
@@ -691,7 +697,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
         if (request.method() === 'POST' && request.url().endsWith('/messages')) publications++;
       });
 
-      await view.goto(base + '/#admin');
+      await view.goto(base + '/admin');
       await channel.selectOption({label:'Design'});
       await message.fill('   ');
       await send.click();
@@ -769,7 +775,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
           });
         });
 
-        await view.goto(base + '/#admin');
+        await view.goto(base + '/admin');
         await expect(send).toBeEnabled();
         await view.evaluate(() => document.fonts.ready);
         const textPositions = await positions();
@@ -815,7 +821,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
   await t.test('Send message keeps 24px between each edge and its label at both viewport widths', async () => {
     const view = await browser.newPage({deviceScaleFactor: 2});
     try {
-      await view.goto(base + '/#admin');
+      await view.goto(base + '/admin');
       const submit = view.getByRole('button', {name:'Send message', exact:true});
       await expect(submit).toBeEnabled();
       for (const width of [390, 1280]) {
@@ -857,7 +863,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       let openedChoosers = 0;
       view.on('filechooser', () => { openedChoosers++; });
       try {
-        await view.goto(base + '/#admin');
+        await view.goto(base + '/admin');
         await view.getByRole('combobox', {name:'Channel',exact:true}).selectOption({label:'Random'});
         await view.getByRole('combobox', {name:'Message type'}).selectOption('image');
         const group = view.getByRole('group', {name:'Image',exact:true});
@@ -943,5 +949,92 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
         await expect(group.locator('input[type=file]')).toHaveValue('');
       } finally { await view.close(); }
     }
+  });
+  await t.test('channel URLs open the requested feed directly and preserve selection on reload and history navigation', async () => {
+    const view = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const feedRequests = [];
+    view.on('request', request => {
+      const match = /\/channels\/(\d+)\/(?:messages|reads)$/.exec(new URL(request.url()).pathname);
+      if (match) feedRequests.push(Number(match[1]));
+    });
+    try {
+      const id = await insert(3, 'Open this specific channel from a shared link');
+      assert.equal((await view.goto(base + '/reader/3?id=1')).status(), 200);
+      await expect(view.getByRole('heading', { name: 'Design' })).toBeVisible();
+      await expect(view.locator('article').getByText('Open this specific channel from a shared link')).toBeVisible();
+      await expect.poll(() => receipts(id)).toBe(1);
+      assert.deepEqual([...new Set(feedRequests)], [3]);
+      assert.equal((await view.reload()).status(), 200);
+      await expect(view.getByRole('heading', { name: 'Design' })).toBeVisible();
+      await view.getByRole('button', { name: '← Channels' }).click();
+      await expect(view).toHaveURL(base + '/reader');
+      await expect(view.getByRole('navigation', { name: 'Channels', exact: true })).toBeVisible();
+      await view.goBack();
+      await expect(view.getByRole('heading', { name: 'Design' })).toBeVisible();
+      assert.equal((await view.goto(base + '/admin')).status(), 200);
+      await expect(view.getByRole('button', { name: 'Send message' })).toBeVisible();
+      assert.equal((await view.reload()).status(), 200);
+    } finally { await view.close(); }
+  });
+
+  await t.test('only the channel path segment selects a feed or marks it read', async () => {
+    const view = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const requested = [];
+    view.on('request', request => {
+      const match = /\/channels\/(\d+)\/(?:messages|reads)$/.exec(new URL(request.url()).pathname);
+      if (match) requested.push(Number(match[1]));
+    });
+    try {
+      const general = await insert(1, 'Keep this unread while navigating on mobile');
+      const announcements = await insert(2, 'Matrix parameters must not select this channel');
+      for (const path of ['/reader/3;id=1', '/reader/%33']) {
+        const design = await insert(3, 'Read the requested channel at ' + path);
+        requested.length = 0;
+        assert.equal((await view.goto(base + path)).status(), 200);
+        await expect(view.getByRole('heading', { name: 'Design' })).toBeVisible();
+        await expect.poll(() => receipts(design)).toBe(1);
+        assert.deepEqual([...new Set(requested)], [3]);
+      }
+      requested.length = 0;
+      assert.equal((await view.goto(base + '/reader;id=2')).status(), 200);
+      await expect(view.getByRole('navigation', { name: 'Channels', exact: true })).toBeVisible();
+      await expect(view.getByRole('heading', { name: 'Announcements' })).toBeHidden();
+      assert.equal(requested.includes(2), false);
+      assert.equal(await receipts(general), 0);
+      assert.equal(await receipts(announcements), 0);
+    } finally { await view.close(); }
+  });
+
+  await t.test('unknown pages and channels return a navigable 404, while API and missing assets retain their responses', async () => {
+    for (const path of ['/api/does-not-exist', '/missing.js', '/media/missing.woff2']) {
+      const response = await fetch(base + path, { headers: { accept: 'text/html' } });
+      assert.equal(response.status, 404);
+      assert.doesNotMatch(response.headers.get('content-type') ?? '', /text\/html/);
+    }
+    const view = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const requestedFeeds = [];
+    view.on('request', request => {
+      if (/\/channels\/\d+\/(?:reads|messages)$/.test(new URL(request.url()).pathname)) requestedFeeds.push(request.url());
+    });
+    try {
+      const heading = view.getByRole('heading', { name: '404 · Page not found' });
+      for (const path of ['/missing/page', '/reader/0', '/reader/03', '/reader/nope', '/reader/1.5', '/reader/2147483648', '/reader/2147483647']) {
+        assert.equal((await view.goto(base + path)).status(), 404, path);
+        await expect(heading).toBeVisible();
+        await expect(view).toHaveTitle('Page not found');
+        await expect(view.locator('h1')).toHaveText('Page not found');
+        await expect(view).toHaveURL(base + path);
+      }
+      assert.equal(requestedFeeds.length, 0);
+      await view.goto(base + '/missing/page');
+      await shot('desktop-not-found', view);
+      await view.setViewportSize({ width: 390, height: 844 });
+      await shot('mobile-not-found', view);
+      await view.getByRole('link', { name: 'Back to Reader' }).click();
+      await expect(view).toHaveURL(base + '/reader');
+      await expect(view.getByRole('navigation', { name: 'Channels', exact: true })).toBeVisible();
+      await view.goBack();
+      await expect(heading).toBeVisible();
+    } finally { await view.close(); }
   });
 });

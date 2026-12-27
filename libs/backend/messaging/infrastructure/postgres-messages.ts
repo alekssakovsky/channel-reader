@@ -15,6 +15,11 @@ export class PostgresMessages implements InboxRepository, MessageWriter, OnAppli
       ) as unread`;
   }
 
+  async hasChannel(id: number): Promise<boolean> {
+    const [row] = await this.sql<{ present: boolean }[]>`select exists(select 1 from channels where id = ${id}) as present`;
+    return row.present;
+  }
+
   async channels(user: number): Promise<Snapshot<Channel>> {
     return this.sql.begin(async (sql): Promise<Snapshot<Channel>> => {
       const [{ now }] = await sql`select now() as now`;

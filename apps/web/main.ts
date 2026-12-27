@@ -1,8 +1,17 @@
 import { provideHttpClient } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { WorkspaceShell, WORKSPACE_CONFIG } from '@channel-reader/workspace-shell';
-import { workspace } from './app.routes';
+import { provideRouter, RouterOutlet } from '@angular/router';
+import { routes } from './app.routes';
 
-bootstrapApplication(WorkspaceShell, {
-  providers: [provideHttpClient(), { provide: WORKSPACE_CONFIG, useValue: workspace }],
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class App {}
+
+bootstrapApplication(App, {
+  providers: [provideHttpClient(), provideRouter(routes)],
 }).catch(console.error);

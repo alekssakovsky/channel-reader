@@ -88,5 +88,16 @@
     "labels": [
       "frontend"
     ]
+  },
+  {
+    "id": "CR-10",
+    "title": "Перевести экраны и ссылки на каналы на Angular Router и добавить страницу 404",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "frontend",
+      "backend"
+    ]
   }
 ]

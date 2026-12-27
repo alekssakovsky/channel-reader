@@ -9,3 +9,5 @@
 **BR-DELIVERY.** Supply the repository, a runnable README and at most one page of notes in the candidate's own words explaining their assumptions, what they changed or rejected in the AI output and why, and which part of the solution is weakest.
 
 **BR-COMPOSE.** The local Compose screen lets the operator select a channel, publish text or an image and set its lifetime. Opening the composer leaves read receipts alone.
+
+**BR-NAVIGATION.** Use Angular Router with path URLs. The reader opens at /reader, a channel at /reader/:id and Compose at /admin. Direct links and browser history restore the requested screen. Unknown pages and channels show a 404 with a link back to Reader.

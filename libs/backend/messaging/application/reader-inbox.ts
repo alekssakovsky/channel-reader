@@ -1,9 +1,14 @@
 import type { Channel, Message, Snapshot } from '@channel-reader/contracts';
-import { receiptBatch } from '../domain/message-policy';
+import { positiveId, receiptBatch } from '../domain/message-policy';
 import type { InboxRepository } from './message-repository';
 
 export class ReaderInbox {
   constructor(private readonly repository: InboxRepository) {}
+
+  async hasChannel(rawId: string): Promise<boolean> {
+    const id = positiveId.safeParse(rawId);
+    return id.success && this.repository.hasChannel(id.data);
+  }
 
   channels(user: number): Promise<Snapshot<Channel>> {
     return this.repository.channels(user);

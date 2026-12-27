@@ -3,7 +3,7 @@
     "id": "desktop-content",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader/3",
     "state": "selected channel with active content",
     "width": 1280,
     "requirement": "BR-READER",
@@ -146,7 +146,7 @@
     "id": "desktop-loading",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader",
     "state": "initial request pending",
     "width": 1280,
     "requirement": "BR-READER",
@@ -232,7 +232,7 @@
     "id": "desktop-empty",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader/5",
     "state": "channel with no active messages",
     "width": 1280,
     "requirement": "BR-READER",
@@ -368,7 +368,7 @@
     "id": "desktop-error",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader/5",
     "state": "service unavailable",
     "width": 1280,
     "requirement": "BR-READER",
@@ -454,7 +454,7 @@
     "id": "mobile-content",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader/3",
     "state": "select a channel and read its messages",
     "width": 390,
     "requirement": "BR-READER",
@@ -597,7 +597,7 @@
     "id": "desktop-compose",
     "reference": "requirements",
     "frame": "admin",
-    "route": "/#admin",
+    "route": "/admin",
     "state": "compose a new channel message",
     "width": 1280,
     "requirement": "BR-COMPOSE",
@@ -711,7 +711,7 @@
     "id": "mobile-compose",
     "reference": "requirements",
     "frame": "admin",
-    "route": "/#admin",
+    "route": "/admin",
     "state": "compose a new channel message",
     "width": 390,
     "requirement": "BR-COMPOSE",
@@ -825,7 +825,7 @@
     "id": "desktop-reader-appearance",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader/3",
     "state": "selected Design channel with green accent and dark theme",
     "width": 1280,
     "reason": "The requested appearance controls share the header on both destinations.",
@@ -968,7 +968,7 @@
     "id": "desktop-compose-appearance",
     "reference": "requirements",
     "frame": "admin",
-    "route": "/#admin",
+    "route": "/admin",
     "state": "text composer with purple accent and light theme",
     "width": 1280,
     "reason": "The requested appearance controls share the header on both destinations.",
@@ -1082,7 +1082,7 @@
     "id": "mobile-reader-appearance",
     "reference": "requirements",
     "frame": "reader",
-    "route": "/#reader",
+    "route": "/reader/3",
     "state": "selected Design channel with purple accent and dark theme",
     "width": 390,
     "reason": "The requested appearance controls share the header on both destinations.",
@@ -1225,7 +1225,7 @@
     "id": "mobile-compose-appearance",
     "reference": "requirements",
     "frame": "admin",
-    "route": "/#admin",
+    "route": "/admin",
     "state": "image composer with green accent and system theme following dark OS",
     "width": 390,
     "reason": "The requested appearance controls share the header on both destinations.",
@@ -1334,5 +1334,205 @@
       }
     ],
     "decision": "2026-12-23 User requested independent color and theme controls in the shared header."
+  },
+  {
+    "id": "desktop-not-found",
+    "reference": "requirements",
+    "frame": "not-found",
+    "route": "/missing/page",
+    "state": "unknown document address",
+    "width": 1280,
+    "requirement": "BR-NAVIGATION",
+    "reason": "The user requested a 404 screen without providing a visual mockup.",
+    "count": 12,
+    "nodes": [
+      {
+        "id": "not-found",
+        "name": "Page not found",
+        "type": "frame",
+        "children": [
+          "title",
+          "nav",
+          "actions",
+          "notice"
+        ]
+      },
+      {
+        "id": "title",
+        "name": "Page title",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "nav",
+        "name": "Application navigation",
+        "type": "region",
+        "children": [
+          "reader-link",
+          "compose-link"
+        ]
+      },
+      {
+        "id": "reader-link",
+        "name": "Reader destination",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "compose-link",
+        "name": "Compose destination",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "actions",
+        "name": "Header actions",
+        "type": "region",
+        "children": [
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "color-action",
+        "name": "Color switch",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme switch",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "notice",
+        "name": "Error card",
+        "type": "region",
+        "children": [
+          "code",
+          "explanation",
+          "return"
+        ]
+      },
+      {
+        "id": "code",
+        "name": "404 and page not found",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "explanation",
+        "name": "Explanation",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "return",
+        "name": "Back to Reader link",
+        "type": "element",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "mobile-not-found",
+    "reference": "requirements",
+    "frame": "not-found",
+    "route": "/missing/page",
+    "state": "unknown document address",
+    "width": 390,
+    "requirement": "BR-NAVIGATION",
+    "reason": "The user requested a 404 screen without providing a visual mockup.",
+    "count": 12,
+    "nodes": [
+      {
+        "id": "not-found",
+        "name": "Page not found",
+        "type": "frame",
+        "children": [
+          "title",
+          "nav",
+          "actions",
+          "notice"
+        ]
+      },
+      {
+        "id": "title",
+        "name": "Page title",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "nav",
+        "name": "Application navigation",
+        "type": "region",
+        "children": [
+          "reader-link",
+          "compose-link"
+        ]
+      },
+      {
+        "id": "reader-link",
+        "name": "Reader destination",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "compose-link",
+        "name": "Compose destination",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "actions",
+        "name": "Header actions",
+        "type": "region",
+        "children": [
+          "color-action",
+          "theme-action"
+        ]
+      },
+      {
+        "id": "color-action",
+        "name": "Color switch",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "theme-action",
+        "name": "Theme switch",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "notice",
+        "name": "Error card",
+        "type": "region",
+        "children": [
+          "code",
+          "explanation",
+          "return"
+        ]
+      },
+      {
+        "id": "code",
+        "name": "404 and page not found",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "explanation",
+        "name": "Explanation",
+        "type": "element",
+        "children": []
+      },
+      {
+        "id": "return",
+        "name": "Back to Reader link",
+        "type": "element",
+        "children": []
+      }
+    ]
   }
 ]
