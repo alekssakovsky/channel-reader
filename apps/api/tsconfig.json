@@ -1,18 +1,9 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "../../libs/backend/tsconfig.json",
   "compilerOptions": {
-    "strict": true,
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "rootDir": "../..",
     "outDir": "../../dist/api",
-    "skipLibCheck": true,
-    "types": [
-      "node"
-    ]
+    "noEmit": false
   },
   "include": [
     "*.ts",

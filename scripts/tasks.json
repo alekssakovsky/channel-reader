@@ -99,5 +99,15 @@
       "frontend",
       "backend"
     ]
+  },
+  {
+    "id": "CR-11",
+    "title": "Resolve backend library imports in the TypeScript language service",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "tooling"
+    ]
   }
 ]

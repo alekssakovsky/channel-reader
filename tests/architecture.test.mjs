@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { glob, readFile } from 'node:fs/promises';
-import { posix } from 'node:path';
+import { dirname, posix, resolve } from 'node:path';
 import test from 'node:test';
 import ts from 'typescript';
 import workspace from '../tsconfig.base.json' with { type: 'json' };
@@ -114,4 +114,16 @@ test('the boundary check rejects application-owned features and UI dependencies 
   assert.throws(() => checkImport(facade, '@channel-reader/ui-kit'), assert.AssertionError);
   assert.throws(() => checkImport('apps/api/server.ts', '@channel-reader/backend/missing'), assert.AssertionError);
   assert.throws(() => checkImport('libs/backend/messaging/messaging.module.ts', './application/publish-message.js'), assert.AssertionError);
+});
+
+test('an editor opening the inbox directly resolves shared contracts', () => {
+  const inbox = resolve('libs/backend/messaging/application/reader-inbox.ts');
+  const configPath = ts.findConfigFile(dirname(inbox), ts.sys.fileExists);
+  const config = ts.getParsedCommandLineOfConfigFile(configPath, {}, {
+    ...ts.sys,
+    onUnRecoverableConfigFileDiagnostic: diagnostic => assert.fail(ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n')),
+  });
+  assert.ok(config.fileNames.some(file => resolve(file) === inbox), 'The nearest tsconfig must own the inbox');
+  const { resolvedModule } = ts.resolveModuleName('@channel-reader/contracts', inbox, config.options, ts.sys);
+  assert.equal(resolve(resolvedModule.resolvedFileName), resolve('libs/shared/contracts.ts'));
 });
