@@ -18,5 +18,15 @@
     "labels": [
       "bug"
     ]
+  },
+  {
+    "id": "CR-3",
+    "title": "Перевести форму отправки сообщений на Angular Signal Forms",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "frontend"
+    ]
   }
 ]

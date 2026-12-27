@@ -1,4 +1,4 @@
-<form #form (input)="clearFeedback()" (submit)="submit($event, form)">
+<form [formRoot]="composeForm" (input)="clearFeedback()">
   @if (channelError()) {
     <p role="status">Channel updates unavailable. Retrying...</p>
   } @else if (channelsLoading()) {
@@ -6,66 +6,69 @@
   } @else if (!channels().length) {
     <p role="status">No channels available.</p>
   }
-  <fieldset [disabled]="busy()">
+  <fieldset [disabled]="composeForm().submitting()">
+    @let channelErrorText = visibleError(composeForm.channelId());
     <label>
       Channel
-      <select uiInput name="channel" required>
-        @for (c of channels(); track c.id) {
-          <option [value]="c.id">{{ c.name }}</option>
+      <select
+        uiInput
+        [formField]="composeForm.channelId"
+        [attr.aria-invalid]="channelErrorText ? true : null"
+        [attr.aria-describedby]="channelErrorText ? 'channel-error' : null"
+      >
+        @for (channel of channels(); track channel.id) {
+          <option [value]="channel.id">{{ channel.name }}</option>
         }
       </select>
     </label>
+    @if (channelErrorText) {
+      <p id="channel-error" role="alert">{{ channelErrorText }}</p>
+    }
     <label>
       Message type
-      <select
-        uiInput
-        name="type"
-        #typeSelect
-        (change)="selectMessageType(typeSelect.value)"
-      >
-        <option
-          [value]="MessageType.Text"
-          [selected]="messageType() === MessageType.Text"
-        >
-          Text
-        </option>
-        <option
-          [value]="MessageType.Image"
-          [selected]="messageType() === MessageType.Image"
-        >
-          Image
-        </option>
+      <select uiInput [formField]="composeForm.type">
+        <option [value]="MessageType.Text">Text</option>
+        <option [value]="MessageType.Image">Image</option>
       </select>
     </label>
-    @if (messageType() === MessageType.Text) {
+    @if (!composeForm.text().hidden()) {
+      @let textError = visibleError(composeForm.text());
       <label>
         Message
         <textarea
           uiInput
-          name="text"
           rows="5"
-          [maxLength]="textLimit"
-          required
+          [formField]="composeForm.text"
+          [attr.aria-invalid]="textError ? true : null"
+          [attr.aria-describedby]="textError ? 'message-error' : null"
         ></textarea>
       </label>
+      @if (textError) {
+        <p id="message-error" role="alert">{{ textError }}</p>
+      }
     } @else {
-      <reader-image-picker />
+      <reader-image-picker [formField]="composeForm.image" />
     }
+    @let lifetimeError = visibleError(composeForm.ttlMinutes());
     <label>
       Expires after (minutes)
       <input
         uiInput
-        name="ttl"
         type="number"
-        value="10"
-        min="1"
-        [max]="ttlLimit"
         step="1"
-        required
+        [formField]="composeForm.ttlMinutes"
+        [attr.aria-invalid]="lifetimeError ? true : null"
+        [attr.aria-describedby]="lifetimeError ? 'lifetime-error' : null"
       />
     </label>
-    @if (error()) {
-      <p role="alert">{{ error() }}</p>
+    @if (lifetimeError) {
+      <p id="lifetime-error" role="alert">{{ lifetimeError }}</p>
+    }
+    @if (visibleError(composeForm()); as error) {
+      <p role="alert">{{ error }}</p>
+    }
+    @if (sendError()) {
+      <p role="alert">{{ sendError() }}</p>
     }
     @if (sent()) {
       <p role="status">{{ sent() }}</p>
@@ -74,11 +77,8 @@
       type="submit"
       [size]="UiButtonSize.Large"
       [fullWidth]="false"
-      [loading]="busy()"
-      [disabled]="
-        !channels().length ||
-        (messageType() === MessageType.Image && !picker()?.selected())
-      "
+      [loading]="composeForm().submitting()"
+      [disabled]="!channels().length || (!composeForm.image().hidden() && !composeForm.image().value())"
     >
       Send message
     </ui-button>

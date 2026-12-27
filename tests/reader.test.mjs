@@ -630,6 +630,79 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await expect(submit).toBeVisible();
     } finally { await view.close(); }
   });
+  await t.test('Compose validates the active draft and publishes only once during a pending send', async () => {
+    const view = await browser.newPage();
+    const pending = Promise.withResolvers();
+    try {
+      const form = view.locator('form');
+      const channel = form.getByRole('combobox', {name:'Channel', exact:true});
+      const type = form.getByRole('combobox', {name:'Message type'});
+      const message = form.getByRole('textbox', {name:'Message', exact:true});
+      const lifetime = form.getByRole('spinbutton');
+      const send = form.getByRole('button', {name:'Send message'});
+      const content = 'Review the revised layout.';
+      let publications = 0;
+      view.on('request', request => {
+        if (request.method() === 'POST' && request.url().endsWith('/messages')) publications++;
+      });
+
+      await view.goto(base + '/#admin');
+      await channel.selectOption({label:'Design'});
+      await message.fill('   ');
+      await send.click();
+      await expect(form.getByRole('alert')).toHaveText('Enter a message with more than whitespace.');
+      await expect(message).toBeFocused();
+      await expect(message).toHaveAttribute('aria-invalid', 'true');
+      await expect(message).toHaveAccessibleDescription('Enter a message with more than whitespace.');
+      await message.fill(content);
+      await type.selectOption('image');
+      await expect(send).toBeDisabled();
+      await type.selectOption('text');
+      await expect(message).toHaveValue(content);
+      for (const [value, error] of [
+        ['', 'Enter a lifetime.'],
+        ['1.5', 'Use whole minutes.'],
+        ['0', 'Use at least one minute.'],
+        ['43201', 'The lifetime is too long.'],
+      ]) {
+        await lifetime.fill(value);
+        await send.click();
+        await expect(form.getByRole('alert')).toHaveText(error);
+        await expect(lifetime).toBeFocused();
+        await expect(lifetime).toHaveAccessibleDescription(error);
+      }
+      assert.equal(publications, 0);
+
+      await lifetime.fill('7');
+      await view.route('**/api/channels/3/messages', async route => {
+        await pending.promise;
+        await route.continue();
+      });
+      await send.click();
+      await expect.poll(() => publications).toBe(1);
+      await expect(channel).toBeDisabled();
+      await form.evaluate(element => /** @type {HTMLFormElement} */ (element).requestSubmit());
+      await view.route('**/api/channels?*', async route => {
+        const snapshot = await api(listApi);
+        await route.fulfill({ json: { ...snapshot, items: snapshot.items.filter(item => item.id !== 3) } });
+      });
+      await expect(channel).toHaveValue('1', {timeout: 7500});
+      pending.resolve();
+      await expect(form.getByRole('status')).toHaveText('Message sent to Design.');
+      assert.equal(publications, 1);
+      await expect(message).toHaveValue('');
+      await expect(channel).toHaveValue('1');
+      await expect(type).toHaveValue('text');
+      await expect(lifetime).toHaveValue('7');
+      await expect(form.getByRole('alert')).toHaveCount(0);
+      const rows = await db`select id from messages where channel_id = 3 and content = ${content}`;
+      assert.equal(rows.length, 1);
+    } finally {
+      pending.resolve();
+      await view.close();
+    }
+  });
+
   await t.test('Send message keeps 24px between each edge and its label at both viewport widths', async () => {
     const view = await browser.newPage({deviceScaleFactor: 2});
     try {

@@ -1,10 +1,14 @@
 import {
-  type Signal,
-  type WritableSignal,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  inject,
+  model,
   signal,
+  type ModelSignal,
+  type WritableSignal,
 } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 import {
   UiButton,
   UiButtonSize,
@@ -14,7 +18,7 @@ import {
 } from '../../libs/frontend/ui-kit';
 import { maxImageBytes } from '../../libs/shared/contracts';
 
-interface SelectedImage {
+export interface SelectedImage {
   name: string;
   data: string;
 }
@@ -26,31 +30,27 @@ interface SelectedImage {
   styleUrl: './image-picker.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ImagePicker {
+export class ImagePicker implements FormValueControl<SelectedImage | null> {
   protected readonly UiButtonSize: typeof UiButtonSize = UiButtonSize;
   protected readonly UiButtonVariant: typeof UiButtonVariant = UiButtonVariant;
   protected readonly UiIconName: typeof UiIconName = UiIconName;
-  private readonly selectedState: WritableSignal<SelectedImage | null> =
-    signal<SelectedImage | null>(null);
-  readonly selected: Signal<SelectedImage | null> =
-    this.selectedState.asReadonly();
+  readonly value: ModelSignal<SelectedImage | null> = model<SelectedImage | null>(null);
   protected readonly error: WritableSignal<string> = signal('');
   protected readonly preparing: WritableSignal<boolean> = signal(false);
   private revision: number = 0;
 
-  reset(): void {
-    this.revision++;
-    this.selectedState.set(null);
-    this.error.set('');
-    this.preparing.set(false);
+  constructor() {
+    inject(DestroyRef).onDestroy((): void => { this.revision++; });
   }
 
   protected async choose(input: HTMLInputElement): Promise<void> {
     const file = input.files?.[0];
     if (!file) return;
     input.value = '';
-    this.reset();
-    const revision = this.revision;
+    const revision = ++this.revision;
+    this.value.set(null);
+    this.error.set('');
+    this.preparing.set(false);
     if (
       !file.size ||
       file.size > maxImageBytes ||
@@ -73,7 +73,7 @@ export class ImagePicker {
       thumbnail.src = data;
       await thumbnail.decode();
       if (revision === this.revision)
-        this.selectedState.set({ name: file.name, data });
+        this.value.set({ name: file.name, data });
     } catch {
       if (revision === this.revision)
         this.error.set('This image could not be opened.');

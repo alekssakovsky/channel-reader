@@ -14,8 +14,8 @@
     accept="image/png,image/jpeg,image/webp,image/gif"
     (change)="choose(file)"
   />
-  <div class="attachment" [class.has-image]="selected()">
-    @if (selected(); as image) {
+  <div class="attachment" [class.has-image]="value()">
+    @if (value(); as image) {
       <img [src]="image.data" alt="Selected image preview" />
       <span class="filename" [title]="image.name">{{ image.name }}</span>
     }
@@ -27,7 +27,7 @@
     >
       <span class="pick-label">
         <ui-icon [name]="UiIconName.Image" [size]="18" />
-        {{ selected() ? "Replace image" : "Choose image" }}
+        {{ value() ? "Replace image" : "Choose image" }}
       </span>
     </ui-button>
   </div>
