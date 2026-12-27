@@ -1,4 +1,6 @@
 :root[data-ui-palette='reader'] {
+  view-transition-name: none;
+  --ui-heading-transition-name: reader-heading;
   --ui-font-body: 'Nunito Sans Variable', sans-serif;
   --ui-font-heading: 'Nunito Sans Variable', sans-serif;
 }
@@ -6,4 +8,12 @@
 html,
 body {
   height: 100%;
+}
+
+::view-transition-group(reader-heading) {
+  animation-duration: var(--ui-motion-page-duration);
+}
+
+::view-transition {
+  pointer-events: none;
 }

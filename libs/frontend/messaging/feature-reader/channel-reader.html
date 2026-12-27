@@ -91,7 +91,9 @@
                 }
               </div>
             } @else if (!messaging.messageError()) {
-              <p class="empty" role="status" animate.leave="loading-leave">Loading messages…</p>
+              @defer (on timer(150ms)) {
+                <p class="empty" role="status" animate.leave="loading-leave">Loading messages…</p>
+              }
             }
           </div>
         </ui-card>

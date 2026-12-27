@@ -139,5 +139,38 @@
     "labels": [
       "frontend"
     ]
+  },
+  {
+    "id": "CR-15",
+    "title": "Сохранить первый клик по форме во время перехода и проверить реальную анимацию",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "frontend",
+      "test"
+    ]
+  },
+  {
+    "id": "CR-16",
+    "title": "Устранить мерцание при переключении между каналами",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "frontend",
+      "test"
+    ]
+  },
+  {
+    "id": "CR-17",
+    "title": "Сохранить плавные переходы между страницами в режиме уменьшенного движения",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 3,
+    "labels": [
+      "frontend",
+      "test"
+    ]
   }
 ]

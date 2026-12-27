@@ -1026,6 +1026,118 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
     } finally { await view.close(); }
   });
 
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await t.test(`the first click reaches Compose during 300 ms page fades (reduced motion: ${reducedMotion})`, async () => {
+      const view = await browser.newPage({ viewport: { width: 1280, height: 844 }, reducedMotion });
+      try {
+        await view.addInitScript(() => {
+          const start = document.startViewTransition.bind(document);
+          document.startViewTransition = options => {
+            const root = document.documentElement;
+            root.dataset.starts = String(Number(root.dataset.starts ?? 0) + 1);
+            const transition = start(options);
+            transition.ready.then(() => {
+              if (location.pathname !== '/admin') return;
+              const content = document.querySelector('.layout__content');
+              const fades = document.getAnimations().filter(animation =>
+                animation.effect.getKeyframes().some(frame => frame.opacity !== undefined)
+              );
+              root.dataset.fades = JSON.stringify(fades.map(({ effect }) => ({
+                target: effect.target === content ? 'content' : effect.pseudoElement,
+                duration: effect.getTiming().duration,
+                opacity: effect.getKeyframes().map(frame => frame.opacity),
+              })));
+              // Hold the real frame so a slow test runner can still deliver a trusted mouse event.
+              const running = document.getAnimations().filter(({ effect }) => effect.pseudoElement || effect.target === content);
+              for (const animation of running) animation.pause();
+              let finished = false;
+              transition.finished.then(() => { finished = true; });
+              document.addEventListener('pointerdown', event => {
+                root.dataset.firstClick = String(event.isTrusted && !finished && event.target === document.querySelector('form select'));
+                for (const animation of running) animation.play();
+              }, { once: true, capture: true });
+            }, error => { root.dataset.transitionError = String(error); });
+            return transition;
+          };
+        });
+        await view.goto(base + '/reader/1');
+        await expect(view.getByRole('heading', { name: 'General' })).toBeVisible();
+        const root = view.locator('html');
+        await expect(root).not.toHaveAttribute('data-starts');
+        await view.getByRole('button', { name: 'Compose', exact: true }).click();
+        await expect(root).toHaveAttribute('data-fades', /./);
+        const fades = JSON.parse(await root.getAttribute('data-fades'));
+        for (const [target, opacity] of [
+          ['::view-transition-old(reader-heading)', ['1', '0']],
+          ['::view-transition-new(reader-heading)', ['0', '1']],
+          ['content', ['0', '1']],
+        ]) {
+          assert(fades.some(fade => fade.target === target && fade.duration === 300 &&
+            JSON.stringify(fade.opacity) === JSON.stringify(opacity)), JSON.stringify(fades));
+        }
+        const channel = view.getByRole('combobox', { name: 'Channel', exact: true });
+        const bounds = await channel.boundingBox();
+        await view.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+        await expect(root).toHaveAttribute('data-first-click', 'true');
+        await expect(channel).toBeFocused();
+        await view.keyboard.press('Escape');
+        await expect(root).not.toHaveClass(/reader-page-enter/);
+        await view.getByRole('button', { name: 'Reader', exact: true }).click();
+        await expect(view).toHaveURL(base + '/reader/1');
+        await expect(root).toHaveAttribute('data-starts', '2');
+        await expect(root).not.toHaveClass(/reader-page-enter/);
+        await view.getByRole('button', { name: /Design/ }).click();
+        await expect(view).toHaveURL(base + '/reader/3');
+        await view.goBack();
+        await expect(view).toHaveURL(base + '/reader/1');
+        await expect(root).toHaveAttribute('data-starts', '2');
+        await expect(root).not.toHaveAttribute('data-transition-error');
+      } finally { await view.close(); }
+    });
+  }
+
+  await t.test('switching channels keeps the workspace steady while the new feed appears', async () => {
+    const view = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+    try {
+      const designFeed = await api('/api/channels/3/messages?userId=1');
+      await view.route('**/channels/3/messages?*', route => route.fulfill({ json: designFeed }), { times: 1 });
+      await view.goto(base + '/reader/1');
+      await expect(view.locator('.stream')).toBeVisible();
+      const design = view.getByRole('navigation', { name: 'Channels', exact: true })
+        .getByRole('button', { name: /Design/ });
+      await view.evaluate(() => {
+        const root = document.documentElement;
+        const observer = new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.textContent?.includes('Loading messages…')) root.dataset.loadingMounted = 'true';
+            }
+          }
+        });
+        observer.observe(document.querySelector('main'), { childList: true, subtree: true });
+        const start = document.startViewTransition.bind(document);
+        document.startViewTransition = options => {
+          root.dataset.workspaceCapture = 'true';
+          return start(options);
+        };
+        document.addEventListener('animationstart', event => {
+          if (event.target instanceof HTMLElement && event.target.matches('.stream.feed-enter')) {
+            root.dataset.streamEntered = 'true';
+          }
+        });
+      });
+      await design.click();
+      await expect(view).toHaveURL(base + '/reader/3');
+      await expect(view.locator('.feed h2')).toHaveText('Design');
+      const image = view.locator('.feed img').first();
+      await expect(image).toBeVisible();
+      await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+      await expect(view.locator('html')).toHaveAttribute('data-stream-entered', 'true');
+      await expect(view.locator('html')).not.toHaveAttribute('data-workspace-capture');
+      await expect(view.locator('html')).not.toHaveAttribute('data-loading-mounted');
+    } finally { await view.close(); }
+  });
+
   await t.test('a delayed channel feed fades in once and respects reduced motion', async () => {
     for (const reducedMotion of ['no-preference', 'reduce']) {
       const view = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion });
