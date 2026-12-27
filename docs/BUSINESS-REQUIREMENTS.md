@@ -10,4 +10,4 @@
 
 **BR-COMPOSE.** The local Compose screen lets the operator select a channel, publish text or an image and set its lifetime. Opening the composer leaves read receipts alone.
 
-**BR-NAVIGATION.** Use Angular Router with path URLs. The reader opens at /reader, a channel at /reader/:id and Compose at /admin. Direct links and browser history restore the requested screen. Unknown pages and channels show a 404 with a link back to Reader.
+**BR-NAVIGATION.** Use Angular Router with path URLs. The reader opens at /reader, a channel at /reader/:id and Compose at /admin. On desktop, entering Reader opens the active channel and puts its ID in the address. On mobile, /reader opens the channel list. Direct links and browser history restore the requested screen. Unknown pages and channels show a 404 card centered in the available content area with a link back to Reader.

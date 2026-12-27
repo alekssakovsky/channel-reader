@@ -48,7 +48,7 @@
         }
       </nav>
     </ui-card>
-    @if (messaging.activeChannel(); as channel) {
+    @if (requested() !== undefined && messaging.activeChannel(); as channel) {
       <section class="feed" aria-label="Channel messages">
         <ui-card [padding]="UiCardPadding.None">
           <header class="feed-head">

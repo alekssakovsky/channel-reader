@@ -103,6 +103,9 @@
   height: 100%;
 }
 .layout__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
   width: 100%;
   max-width: 1080px;
   margin-inline: auto;

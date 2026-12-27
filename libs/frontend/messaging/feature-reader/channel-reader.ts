@@ -60,24 +60,25 @@ export class ChannelReader {
   constructor() {
     effect((): void => {
       const requested = this.requested();
+      untracked((): void => this.messaging.setOpenChannel(requested ?? null));
       if (requested === null && !this.messaging.loadingChannels() && !this.messaging.channelError()) {
         void this.router.navigateByUrl('/404', { browserUrl: this.router.url, replaceUrl: true });
-        return;
       }
-      untracked((): void => {
-        this.messaging.requestChannel(requested);
-        this.messaging.setReaderOpen(true);
-      });
     });
     fromEvent<MediaQueryListEvent>(this.narrowScreen, 'change').pipe(takeUntilDestroyed())
       .subscribe((event: MediaQueryListEvent): void => this.compact.set(event.matches));
-    inject(DestroyRef).onDestroy((): void => this.messaging.setReaderOpen(false));
+    inject(DestroyRef).onDestroy((): void => this.messaging.setOpenChannel(null));
     afterRenderEffect((): void => {
       if (!this.pageVisible() || this.document.hidden) return;
-      // CSS can hide the desktop feed before the browser delivers the media query event.
+      const selected = this.messaging.selected();
+      if (selected === null) return;
       const requested = this.requested();
-      if (requested !== undefined && (requested === null || requested !== this.messaging.selected())) return;
-      if (requested !== undefined || (!this.compact() && !this.narrowScreen.matches)) {
+      if (requested === undefined) {
+        // CSS can switch to the mobile list before the media query change event arrives.
+        if (!this.compact() && !this.narrowScreen.matches) {
+          void this.router.navigate(['/reader', selected], { replaceUrl: true, queryParamsHandling: 'preserve' });
+        }
+      } else if (requested === selected) {
         this.messaging.markShown();
       }
     });

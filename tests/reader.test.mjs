@@ -520,7 +520,8 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       const content = 'Unread while the tab returns to the channel list';
       const id = await insert(1, content);
       await view.goto(base + '/reader');
-      await expect(view.locator('article').getByText(content)).toBeVisible();
+      await expect(view.getByRole('button', { name: /General/ })).toContainText(content);
+      await expect(view.getByRole('region', { name: 'Channel messages' })).toHaveCount(0);
       assert.equal(await receipts(id), 0);
 
       await view.setViewportSize({ width: 680, height: 844 });
@@ -528,7 +529,8 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await expect(channel).toBeVisible();
       await expect(view.getByRole('region', { name: 'Channel messages' })).toBeHidden();
       await view.evaluate(() => /** @type {TestWindow} */ (window).setReaderTabHidden(false));
-      await view.waitForResponse(response => response.url().includes('/channels/1/messages?') && response.ok());
+      await view.waitForResponse(response => response.url().includes('/api/channels?') && response.ok());
+      await expect(view).toHaveURL(base + '/reader');
       assert.equal(await receipts(id), 0);
 
       await channel.click();
@@ -1005,6 +1007,33 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
     } finally { await view.close(); }
   });
 
+  await t.test('Back to Reader restores the active desktop channel URL without an extra history entry', async () => {
+    const view = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    try {
+      await view.goto(base + '/missing/page');
+      const backToReader = view.getByRole('link', { name: 'Back to Reader' });
+      await expect(backToReader).toHaveAttribute('href', '/reader');
+      await backToReader.click();
+      await expect(view).toHaveURL(base + '/reader/1');
+      await expect(view.getByRole('heading', { name: 'General' })).toBeVisible();
+      await view.getByRole('navigation', { name: 'Channels', exact: true })
+        .getByRole('button', { name: /Design/ }).click();
+      await expect(view).toHaveURL(base + '/reader/3');
+      await view.evaluate(() => history.go(-2));
+      await expect(backToReader).toBeVisible();
+      await backToReader.click();
+      await expect(view).toHaveURL(base + '/reader/3');
+      await expect(view.getByRole('heading', { name: 'Design' })).toBeVisible();
+      await view.reload();
+      await expect(view.getByRole('heading', { name: 'Design' })).toBeVisible();
+      await view.goBack();
+      await expect(view).toHaveURL(base + '/missing/page');
+      await expect(backToReader).toBeVisible();
+      await view.goForward();
+      await expect(view).toHaveURL(base + '/reader/3');
+    } finally { await view.close(); }
+  });
+
   await t.test('unknown pages and channels return a navigable 404, while API and missing assets retain their responses', async () => {
     for (const path of ['/api/does-not-exist', '/missing.js', '/media/missing.woff2']) {
       const response = await fetch(base + path, { headers: { accept: 'text/html' } });
@@ -1027,9 +1056,14 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       }
       assert.equal(requestedFeeds.length, 0);
       await view.goto(base + '/missing/page');
-      await shot('desktop-not-found', view);
-      await view.setViewportSize({ width: 390, height: 844 });
-      await shot('mobile-not-found', view);
+      for (const [width, height, screenshot] of [[1280, 800, 'desktop-not-found'], [390, 844, 'mobile-not-found']]) {
+        await view.setViewportSize({ width, height });
+        const card = await view.locator('app-not-found ui-card').boundingBox();
+        const main = await view.getByRole('main').boundingBox();
+        assert(Math.abs(card.x + card.width / 2 - main.x - main.width / 2) <= 1, screenshot + ' horizontal center');
+        assert(Math.abs(card.y + card.height / 2 - main.y - main.height / 2) <= 1, screenshot + ' vertical center');
+        await shot(screenshot, view);
+      }
       await view.getByRole('link', { name: 'Back to Reader' }).click();
       await expect(view).toHaveURL(base + '/reader');
       await expect(view.getByRole('navigation', { name: 'Channels', exact: true })).toBeVisible();

@@ -11,7 +11,7 @@ import { UiCard } from '@channel-reader/ui-kit';
     <ui-card>
       <h2>404 · Page not found</h2>
       <p>There’s no page at this address.</p>
-      <a routerLink="/">Back to Reader</a>
+      <a routerLink="/reader">Back to Reader</a>
     </ui-card>
   `,
 })

@@ -109,5 +109,15 @@
     "labels": [
       "tooling"
     ]
+  },
+  {
+    "id": "CR-12",
+    "title": "Center the not-found card and restore the active desktop channel URL",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "frontend"
+    ]
   }
 ]

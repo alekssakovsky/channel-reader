@@ -14,8 +14,7 @@ export type ChannelRow = Omit<Channel, 'unread'> & { unread: number | null };
 @Injectable({ providedIn: 'root' })
 export class ReaderStore {
   private readonly api: MessagingApi = inject(MessagingApi);
-  private readonly readerOpen: WritableSignal<boolean> = signal(false);
-  private requestedChannel: number | null | undefined;
+  private readonly openChannel: WritableSignal<number | null> = signal<number | null>(null);
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
   private readonly refreshChannels: Subject<void> = new Subject<void>();
   private readonly saving: Set<number> = new Set<number>();
@@ -55,13 +54,15 @@ export class ReaderStore {
       const sub = merge(timer(0, 4000), this.refreshChannels).pipe(
         switchMap((): Observable<Snapshot<Channel>> => this.request(this.api.channels(), this.channelErrorState, (items: Channel[]): void => {
           this.channelsState.set(items);
-          this.syncSelection(items);
+          if (!items.some((channel: Channel): boolean => channel.id === this.selected())) {
+            this.select(items[0]?.id ?? null);
+          }
         }))).subscribe();
       onCleanup((): void => sub.unsubscribe());
     });
     effect((onCleanup: EffectCleanupRegisterFn): void => {
-      const channel = this.selected();
-      if (channel === null || !this.readerOpen()) return;
+      const channel = this.openChannel();
+      if (channel === null) return;
       const sub = timer(0, 4000).pipe(exhaustMap((): Observable<Snapshot<Message>> =>
         this.request(this.api.messages(channel), this.messageErrorState,
           (items: Message[]): void => this.feed.set({ channel, items })))).subscribe();
@@ -85,22 +86,9 @@ export class ReaderStore {
     });
   }
 
-  setReaderOpen(open: boolean): void {
-    this.readerOpen.set(open);
-  }
-
-  requestChannel(channel: number | null | undefined): void {
-    this.requestedChannel = channel;
-    this.syncSelection(this.channels() ?? []);
-  }
-
-  private syncSelection(channels: Channel[]): void {
-    const requested = this.requestedChannel;
-    if (requested !== undefined) {
-      this.select(channels.some((channel: Channel): boolean => channel.id === requested) ? requested : null);
-    } else if (!channels.some((channel: Channel): boolean => channel.id === this.selected())) {
-      this.select(channels[0]?.id ?? null);
-    }
+  setOpenChannel(id: number | null): void {
+    if (id !== null) this.select(id);
+    this.openChannel.set(id);
   }
 
   private select(channel: number | null): void {

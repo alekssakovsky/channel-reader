@@ -20,12 +20,8 @@ export class MessagingFacade {
   readonly visibleMessages: Signal<Message[] | null> = this.store.visible;
   readonly messageError: Signal<boolean> = this.store.messageError;
 
-  setReaderOpen(open: boolean): void {
-    this.store.setReaderOpen(open);
-  }
-
-  requestChannel(id: number | null | undefined): void {
-    this.store.requestChannel(id);
+  setOpenChannel(id: number | null): void {
+    this.store.setOpenChannel(id);
   }
 
   markShown(): void {
