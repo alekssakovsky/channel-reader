@@ -19,6 +19,22 @@
               "libs/frontend/ui-kit/styles/base.scss",
               "apps/web/styles.css"
             ]
+          },
+          "configurations": {
+            "development": {
+              "optimization": false,
+              "sourceMap": true,
+              "extractLicenses": false
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "reader:build:development",
+            "host": "127.0.0.1",
+            "proxyConfig": "proxy.conf.json",
+            "liveReload": true
           }
         }
       }

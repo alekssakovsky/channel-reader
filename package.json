@@ -6,10 +6,13 @@
     "node": ">=24.15 <25"
   },
   "scripts": {
+    "predev": "docker compose up -d --wait db && tsc -p apps/api",
+    "dev": "concurrently -k -n api,web \"npm start\" \"npm run serve\"",
     "build": "ng build && tsc -p apps/api",
     "start": "node dist/api/apps/api/server.js",
     "test": "node --test tests/*.test.mjs",
-    "review:design": "node scripts/design-gate.mjs"
+    "review:design": "node scripts/design-gate.mjs",
+    "serve": "ng serve"
   },
   "dependencies": {
     "@angular/common": "22.3.2",
@@ -35,6 +38,7 @@
     "@angular/compiler-cli": "22.3.2",
     "@playwright/test": "1.65.2",
     "@types/node": "24.19.4",
+    "concurrently": "10.1.0",
     "typescript": "6.0.3"
   }
 }

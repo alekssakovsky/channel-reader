@@ -17,6 +17,12 @@ Open http://127.0.0.1:4319. The API serves the compiled Angular app on the same 
 
 Use the palette button at the top right of either screen to cycle through blue, green and purple. The adjacent button cycles through system, light and dark themes. The browser remembers both choices when local storage is available.
 
+## Development
+
+With dependencies installed and Docker running, run `npm run dev` and open http://127.0.0.1:4200. This starts PostgreSQL, compiles the API, then runs NestJS and Angular together. Ctrl+C stops both servers and leaves PostgreSQL running. Restart the command after API changes.
+
+Angular updates the page when you save frontend changes. The dev server proxies `/api/**` to NestJS at http://127.0.0.1:4319.
+
 ## Send a message
 
 Open http://127.0.0.1:4319/#admin, choose the channel and set the lifetime in minutes. Enter text or select a PNG, JPEG, GIF or WebP file (up to 2 MiB), then select **Send message**. In the reader, the message appears on the next poll and expires at the time calculated by PostgreSQL. The composer is an extra operator screen for the loopback demo and has no separate administrator login.
