@@ -198,6 +198,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await view.emulateMedia({colorScheme:'light'});
       assert.equal(await background(),darkBg);
       await design.click();
+      await expect(view.getByText('Image unavailable', { exact: true })).toBeVisible();
       await expect(view.locator('article img')).toBeVisible();
       await shot('desktop-reader-appearance',view);
 
@@ -225,6 +226,7 @@ test('channel reader acceptance', { timeout: 180_000 }, async t => {
       await design.click();
       await theme.click();
       await assertState('purple','dark');
+      await expect(view.getByText('Image unavailable', { exact: true })).toBeVisible();
       await expect(view.locator('article img')).toBeVisible();
       await shot('mobile-reader-appearance',view);
 
