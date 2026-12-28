@@ -26,7 +26,16 @@
               "libs/frontend/appearance/document.scss"
             ]
           },
+          "defaultConfiguration": "production",
           "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "libs/frontend/messaging/domain/+state/environment.ts",
+                  "with": "libs/frontend/messaging/domain/+state/environment.prod.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "sourceMap": true,

@@ -70,15 +70,15 @@ export class ChannelReader {
     inject(DestroyRef).onDestroy((): void => this.messaging.setOpenChannel(null));
     afterRenderEffect((): void => {
       if (!this.pageVisible() || this.document.hidden) return;
-      const selected = this.messaging.selected();
-      if (selected === null) return;
+      const selectedChannelId = this.messaging.selectedChannelId();
+      if (selectedChannelId === null) return;
       const requested = this.requested();
       if (requested === undefined) {
         // CSS can switch to the mobile list before the media query change event arrives.
         if (!this.compact() && !this.narrowScreen.matches) {
-          void this.router.navigate(['/reader', selected], { replaceUrl: true, queryParamsHandling: 'preserve' });
+          void this.router.navigate(['/reader', selectedChannelId], { replaceUrl: true, queryParamsHandling: 'preserve' });
         }
-      } else if (requested === selected) {
+      } else if (requested === selectedChannelId) {
         this.messaging.markShown();
       }
     });

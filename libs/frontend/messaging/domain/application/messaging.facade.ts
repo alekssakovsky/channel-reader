@@ -6,18 +6,18 @@ import type { DeliveryStatus } from '../model/delivery-status';
 
 @Injectable({ providedIn: 'root' })
 export class MessagingFacade {
-  private readonly store: ReaderStore = inject(ReaderStore);
+  private readonly store: InstanceType<typeof ReaderStore> = inject(ReaderStore);
   private readonly api: MessagingApi = inject(MessagingApi);
 
   readonly channels: Signal<Channel[]> = computed((): Channel[] => this.store.channels() ?? []);
   readonly loadingChannels: Signal<boolean> = computed((): boolean => this.store.channels() === null);
   readonly channelError: Signal<boolean> = this.store.channelError;
-  readonly rows: Signal<ChannelRow[]> = this.store.rows;
-  readonly selected: Signal<number | null> = this.store.selected;
+  readonly channelRows: Signal<ChannelRow[]> = this.store.channelRows;
+  readonly selectedChannelId: Signal<number | null> = this.store.selectedChannelId;
   readonly activeChannel: Signal<Channel | undefined> = computed((): Channel | undefined =>
-    this.channels().find((channel: Channel): boolean => channel.id === this.selected())
+    this.channels().find((channel: Channel): boolean => channel.id === this.selectedChannelId())
   );
-  readonly visibleMessages: Signal<Message[] | null> = this.store.visible;
+  readonly visibleMessages: Signal<Message[] | null> = this.store.visibleMessages;
   readonly messageError: Signal<boolean> = this.store.messageError;
 
   setOpenChannel(id: number | null): void {
@@ -25,9 +25,9 @@ export class MessagingFacade {
   }
 
   markShown(): void {
-    const channel = this.selected();
+    const selectedChannelId = this.selectedChannelId();
     const messages = this.visibleMessages();
-    if (channel !== null && messages?.length) this.store.markShown(channel, messages);
+    if (selectedChannelId !== null && messages?.length) this.store.markShown(selectedChannelId, messages);
   }
 
   publish(channel: number, draft: NewMessage): Promise<DeliveryStatus> {

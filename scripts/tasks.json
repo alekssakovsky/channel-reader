@@ -172,5 +172,18 @@
       "frontend",
       "test"
     ]
+  },
+  {
+    "id": "CR-18",
+    "title": "Перевести ReaderStore на NgRx SignalStore, подключить DevTools и устранить ошибки превью и отметок о прочтении",
+    "status": "In Progress",
+    "assignee": "alekssakovsky",
+    "priority": 2,
+    "labels": [
+      "frontend",
+      "architecture",
+      "bug",
+      "test"
+    ]
   }
 ]

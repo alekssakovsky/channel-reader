@@ -1,4 +1,4 @@
-@if (requested() !== undefined && (!messaging.activeChannel() || messaging.selected() !== requested())) {
+@if (requested() !== undefined && (!messaging.activeChannel() || messaging.selectedChannelId() !== requested())) {
   <p role="status">{{ messaging.channelError() ? "Channel updates unavailable. Retrying…" : "Loading channel…" }}</p>
 } @else {
   <div class="reader" [class.show-feed]="requested() !== undefined">
@@ -13,13 +13,13 @@
         @if (messaging.loadingChannels() && !messaging.channelError()) {
           <p role="status">Loading channels…</p>
         }
-        @for (c of messaging.rows(); track c.id) {
+        @for (c of messaging.channelRows(); track c.id) {
           <ui-action-row
             class="channel"
             [title]="c.name"
             [icon]="UiIconName.Hash"
             [trailingIcon]="null"
-            [current]="messaging.selected() === c.id"
+            [current]="messaging.selectedChannelId() === c.id"
             (activated)="openChannel(c.id)"
             [subtitle]="
               c.latest
